@@ -1,0 +1,26 @@
+{
+    "configurations": [
+        {
+            "name": "bt_soc_thermometer_silabs_debug:default_config",
+            "cwd": "${workspaceFolder}",
+            "type": "cortex-debug",
+            "request": "launch",
+            "serverpath": "C:/Users/blcth/.silabs/slt/installs/archive/exx32-v6.0.32/JLinkGDBServerCL.exe",
+            "servertype": "jlink",
+            "gdbPath": "C:/Users/blcth/.silabs/slt/installs/archive/exx32-v6.0.32/arm-none-eabi-gdb.exe",
+            "device": "EFR32MG24BxxxF1536",
+            "svdFile": "C:\\Users\\blcth\\AppData\\Local\\Temp\\silabs_extension\\silabs_extension\\svd\\EFR32MG24B220F1536IM48.svd",
+            "runToEntryPoint": "main",
+            "rtos": "FreeRTOS",
+            "showDevDebugOutput": "raw",
+            "executable": "c:/Users/blcth/SimplicityStudio/v6_workspace/bt_soc_thermometer/cmake_gcc/build/base/bt_soc_thermometer.out",
+            "preLaunchTask": "bt_soc_thermometer_silabs_debug:default_config_combined",
+            "breakAfterReset": true,
+            "serialNumber": "440381239",
+            "overrideLaunchCommands": [
+                "exec-file \"c:/Users/blcth/SimplicityStudio/v6_workspace/bt_soc_thermometer/cmake_gcc/build/base/bt_soc_thermometer.out\"",
+                "symbol-file \"c:/Users/blcth/SimplicityStudio/v6_workspace/bt_soc_thermometer/cmake_gcc/build/base/bt_soc_thermometer.out\""
+            ]
+        }
+    ]
+}
