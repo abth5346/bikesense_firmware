@@ -1,360 +1,289 @@
-/***************************************************************************//**
- * @file
- * @brief Core application logic.
- *******************************************************************************
- * # License
- * <b>Copyright 2025 Silicon Laboratories Inc. www.silabs.com</b>
- *******************************************************************************
- *
- * SPDX-License-Identifier: Zlib
- *
- * The licensor of this software is Silicon Laboratories Inc.
- *
- * This software is provided 'as-is', without any express or implied
- * warranty. In no event will the authors be held liable for any damages
- * arising from the use of this software.
- *
- * Permission is granted to anyone to use this software for any purpose,
- * including commercial applications, and to alter it and redistribute it
- * freely, subject to the following restrictions:
- *
- * 1. The origin of this software must not be misrepresented; you must not
- *    claim that you wrote the original software. If you use this software
- *    in a product, an acknowledgment in the product documentation would be
- *    appreciated but is not required.
- * 2. Altered source versions must be plainly marked as such, and must not be
- *    misrepresented as being the original software.
- * 3. This notice may not be removed or altered from any source distribution.
- *
- ******************************************************************************/
+
 #include <stdbool.h>
+#include <stdint.h>
+
 #include "sl_status.h"
 #include "sl_simple_button_instances.h"
-#include "app_timer.h"
+#include "sl_sleeptimer.h"
+#include "em_core.h"
+
 #include "app_log.h"
 #include "app_assert.h"
 #include "sl_bt_api.h"
 #include "sl_component_catalog.h"
+
 #ifdef SL_CATALOG_CLI_PRESENT
 #include "sl_cli.h"
-#endif // SL_CATALOG_CLI_PRESENT
-#include "sl_sensor_rht.h"
-#include "sl_health_thermometer.h"
-#include "sl_main_init.h"
-#include "app.h"
+#endif
 
-#include "gatt_db.h""
+#include "app.h"
+#include "gatt_db.h"
 #include "bike_app.h"
 #include "ble_service.h"
 
-// Connection handle.
-static uint8_t app_connection = 0;
+// =========================================================
+// Bluetooth state
+// =========================================================
 
-// The advertising set handle allocated from Bluetooth stack.
 static uint8_t advertising_set_handle = 0xff;
 
-// Button state.
-static volatile bool app_btn0_pressed = false;
+// =========================================================
+// PB0 simulated DRV5012 pulse
+// =========================================================
 
-// Periodic timer handle.
-static app_timer_t app_periodic_timer;
+static volatile bool app_btn0_pulse_pending = false;
+static volatile uint32_t app_btn0_pulse_ticks = 0;
 
-// Periodic timer callback.
-static void app_periodic_timer_cb(app_timer_t *timer, void *data);
+// =========================================================
+// Application initialization
+// =========================================================
 
-// Application Init.
 void app_init(void)
 {
-  sl_status_t sc;
-  // Init temperature sensor.
-  sc = sl_sensor_rht_init();
-  if (sc != SL_STATUS_OK) {
-    app_log_warning("Relative Humidity and Temperature sensor initialization failed [0x%04lx]" APP_LOG_NL, sc);
-  }
-  app_log_info("Health thermometer initialized" APP_LOG_NL);
+    app_log_info("Initializing BikeSense application\r\n");
 
-  /////////////////////////////////////////////////////////////////////////////
-  // Put your additional application init code here!                         //
-  // This is called once during start-up.                                    //
-  /////////////////////////////////////////////////////////////////////////////
+    if (!bike_app_init()) {
+        app_log_error("BikeSense initialization failed\r\n");
+    } else {
+        app_log_info("BikeSense initialization successful\r\n");
+    }
 }
 
-// Application Process Action.
+// =========================================================
+// Application process action
+// =========================================================
+
 void app_process_action(void)
 {
-  if (app_is_process_required()) {
-    /////////////////////////////////////////////////////////////////////////////
-    // Put your additional application code here!                              //
-    // This is will run each time app_proceed() is called.                     //
-    // Do not call blocking functions from here!                               //
-    /////////////////////////////////////////////////////////////////////////////
-  }
+    // Process pending PB0 event outside the button callback.
+    bool pulse_pending = false;
+    uint32_t pulse_timestamp = 0;
+
+    CORE_DECLARE_IRQ_STATE;
+    CORE_ENTER_CRITICAL();
+
+    if (app_btn0_pulse_pending) {
+        pulse_timestamp = app_btn0_pulse_ticks;
+        app_btn0_pulse_pending = false;
+        pulse_pending = true;
+    }
+
+    CORE_EXIT_CRITICAL();
+
+    if (pulse_pending) {
+        bike_app_register_wheel_pulse(pulse_timestamp);
+    }
+
+    if (app_is_process_required()) {
+        // Additional non-blocking application processing can go here.
+    }
 }
 
-/**************************************************************************//**
- * Bluetooth stack event handler.
- * This overrides the default weak implementation.
- *
- * @param[in] evt Event coming from the Bluetooth stack.
- *****************************************************************************/
+// =========================================================
+// Bluetooth stack event handler
+// =========================================================
+
 void sl_bt_on_event(sl_bt_msg_t *evt)
 {
-  sl_status_t sc;
-  bd_addr address;
-  uint8_t address_type;
+    sl_status_t sc;
+    bd_addr address;
+    uint8_t address_type;
 
-  // Handle stack events
-  switch (SL_BT_MSG_ID(evt->header)) {
-    // -------------------------------
-    // This event indicates the device has started and the radio is ready.
-    // Do not call any stack command before receiving this boot event!
-    case sl_bt_evt_system_boot_id:
-      // Print boot message.
-      app_log_info("Bluetooth stack booted: v%d.%d.%d+%08lx" APP_LOG_NL,
-                   evt->data.evt_system_boot.major,
-                   evt->data.evt_system_boot.minor,
-                   evt->data.evt_system_boot.patch,
-                   evt->data.evt_system_boot.hash);
+    switch (SL_BT_MSG_ID(evt->header)) {
 
-      // Extract unique ID from BT Address.
-      sc = sl_bt_gap_get_identity_address(&address, &address_type);
-      app_assert_status(sc);
+        // -------------------------------------------------
+        // Bluetooth stack boot
+        // -------------------------------------------------
 
-      app_log_info("Bluetooth %s address: %02X:%02X:%02X:%02X:%02X:%02X" APP_LOG_NL,
-                   address_type ? "static random" : "public device",
-                   address.addr[5],
-                   address.addr[4],
-                   address.addr[3],
-                   address.addr[2],
-                   address.addr[1],
-                   address.addr[0]);
+        case sl_bt_evt_system_boot_id:
 
-      // Create an advertising set.
-      sc = sl_bt_advertiser_create_set(&advertising_set_handle);
-      app_assert_status(sc);
+            app_log_info("Bluetooth stack booted: v%d.%d.%d+%08lx\r\n",
+                         evt->data.evt_system_boot.major,
+                         evt->data.evt_system_boot.minor,
+                         evt->data.evt_system_boot.patch,
+                         evt->data.evt_system_boot.hash);
 
-      // Generate data for advertising
-      sc = sl_bt_legacy_advertiser_generate_data(advertising_set_handle,
-                                                 sl_bt_advertiser_general_discoverable);
-      app_assert_status(sc);
+            sc = sl_bt_gap_get_identity_address(
+                &address,
+                &address_type
+            );
+            app_assert_status(sc);
 
-      // Set advertising interval to 100ms.
-      sc = sl_bt_advertiser_set_timing(
-        advertising_set_handle, // advertising set handle
-        400, // min. adv. interval (milliseconds * 1.6)
-        400, // max. adv. interval (milliseconds * 1.6)
-        0,   // adv. duration
-        0);  // max. num. adv. events
-      app_assert_status(sc);
+            app_log_info(
+                "Bluetooth address: %02X:%02X:%02X:%02X:%02X:%02X\r\n",
+                address.addr[5],
+                address.addr[4],
+                address.addr[3],
+                address.addr[2],
+                address.addr[1],
+                address.addr[0]
+            );
 
-      // Start advertising and enable connections.
-      sc = sl_bt_legacy_advertiser_start(advertising_set_handle,
-                                         sl_bt_legacy_advertiser_connectable);
-      app_assert_status(sc);
+            // Create advertising set.
+            sc = sl_bt_advertiser_create_set(
+                &advertising_set_handle
+            );
+            app_assert_status(sc);
 
-      app_log_info("Started advertising" APP_LOG_NL);
-      
-      sc = sl_bt_system_set_lazy_soft_timer(
-        16384,                  // 500 ms
-        0,                     // No additional slack
-        0,
-        0                // Repeating timer
-      );
-      
-      break;
+            // Generate advertising data.
+            sc = sl_bt_legacy_advertiser_generate_data(
+                advertising_set_handle,
+                sl_bt_advertiser_general_discoverable
+            );
+            app_assert_status(sc);
 
-    // -------------------------------
-    // This event indicates that a new connection was opened.
-    case sl_bt_evt_connection_opened_id:
-      app_log_info("Connection opened" APP_LOG_NL);
+            // Advertising interval: 250 ms.
+            sc = sl_bt_advertiser_set_timing(
+                advertising_set_handle,
+                400,
+                400,
+                0,
+                0
+            );
+            app_assert_status(sc);
 
-#ifdef SL_CATALOG_BLUETOOTH_FEATURE_POWER_CONTROL_PRESENT
-      // Set remote connection power reporting - needed for Power Control
-      sc = sl_bt_connection_set_remote_power_reporting(
-        evt->data.evt_connection_opened.connection,
-        sl_bt_connection_power_reporting_enable);
-      app_assert_status(sc);
-#endif // SL_CATALOG_BLUETOOTH_FEATURE_POWER_CONTROL_PRESENT
-      uint8_t connection =
-        evt->data.evt_connection_opened.connection;
-      ble_service_set_connection(connection);
-      break;
+            // Start connectable advertising.
+            sc = sl_bt_legacy_advertiser_start(
+                advertising_set_handle,
+                sl_bt_legacy_advertiser_connectable
+            );
+            app_assert_status(sc);
 
-    // -------------------------------
-    // This event indicates that a connection was closed.
-    case sl_bt_evt_connection_closed_id:
-      app_log_info("Connection closed" APP_LOG_NL);
+            app_log_info("Started advertising\r\n");
 
-      // Restart advertising after client has disconnected.
-      sc = sl_bt_legacy_advertiser_start(advertising_set_handle,
-                                         sl_bt_legacy_advertiser_connectable);
-      app_assert_status(sc);
-      ble_service_disconnect();
-      app_log_info("Started advertising" APP_LOG_NL);
-      break;
+            // Repeating 500 ms application timer.
+            sc = sl_bt_system_set_lazy_soft_timer(
+                16384,
+                0,
+                0,
+                0
+            );
+            app_assert_status(sc);
 
-    case sl_bt_evt_gatt_server_characteristic_status_id:
+            break;
 
-    if (evt->data.evt_gatt_server_characteristic_status.characteristic
-        == gattdb_bike_telemetry)
-    {
-        bool enabled =
-            (evt->data.evt_gatt_server_characteristic_status.client_config_flags
-             & sl_bt_gatt_server_notification) != 0;
+        // -------------------------------------------------
+        // BLE connection opened
+        // -------------------------------------------------
 
-        ble_service_set_notifications(enabled);
+        case sl_bt_evt_connection_opened_id:
+
+            app_log_info("BLE connection opened\r\n");
+
+            ble_service_set_connection(
+                evt->data.evt_connection_opened.connection
+            );
+
+            break;
+
+        // -------------------------------------------------
+        // BLE connection closed
+        // -------------------------------------------------
+
+        case sl_bt_evt_connection_closed_id:
+
+            app_log_info("BLE connection closed\r\n");
+
+            ble_service_disconnect();
+
+            // Restart advertising.
+            sc = sl_bt_legacy_advertiser_start(
+                advertising_set_handle,
+                sl_bt_legacy_advertiser_connectable
+            );
+            app_assert_status(sc);
+
+            app_log_info("Restarted advertising\r\n");
+
+            break;
+
+        // -------------------------------------------------
+        // BLE notification subscription status
+        // -------------------------------------------------
+
+        case sl_bt_evt_gatt_server_characteristic_status_id:
+
+            if (evt->data.evt_gatt_server_characteristic_status.characteristic
+                == gattdb_bike_telemetry) {
+
+                bool enabled =
+                    (evt->data.evt_gatt_server_characteristic_status.client_config_flags
+                     & sl_bt_gatt_server_notification) != 0;
+
+                ble_service_set_notifications(enabled);
+
+                app_log_info(
+                    "Telemetry notifications: %s\r\n",
+                    enabled ? "enabled" : "disabled"
+                );
+            }
+
+            break;
+
+        // -------------------------------------------------
+        // 500 ms application timer
+        // -------------------------------------------------
+
+        case sl_bt_evt_system_soft_timer_id:
+
+            if (evt->data.evt_system_soft_timer.handle == 0) {
+                bike_app_process();
+            }
+
+            break;
+
+        default:
+            break;
     }
-
-    break;
-
-    ///////////////////////////////////////////////////////////////////////////
-    // Add additional event handlers here as your application requires!      //
-    ///////////////////////////////////////////////////////////////////////////
-    case sl_bt_evt_system_soft_timer_id:
-
-        if (evt->data.evt_system_soft_timer.handle == 0) {
-          app_log_info("500ms Timer Triggered" APP_LOG_NL);
-          
-          bike_app_process();
-        }
-
-    break;
-    // -------------------------------
-    // Default event handler.
-    default:
-      break;
-  }
 }
 
-/**************************************************************************//**
- * Callback function of connection close event.
- *
- * @param[in] reason Unused parameter required by the health_thermometer component
- * @param[in] connection Unused parameter required by the health_thermometer component
- *****************************************************************************/
-void sl_bt_connection_closed_cb(uint16_t reason, uint8_t connection)
-{
-  (void)reason;
-  (void)connection;
-  sl_status_t sc;
+// =========================================================
+// PB0 simple button callback
+// Simulates one DRV5012 wheel pulse per press.
+// =========================================================
 
-  // Stop timer.
-  sc = app_timer_stop(&app_periodic_timer);
-  app_assert_status(sc);
-}
-
-/**************************************************************************//**
- * Health Thermometer - Temperature Measurement
- * Indication changed callback
- *
- * Called when indication of temperature measurement is enabled/disabled by
- * the client.
- *****************************************************************************/
-void sl_bt_ht_temperature_measurement_indication_changed_cb(uint8_t connection,
-                                                            sl_bt_gatt_client_config_flag_t client_config)
-{
-  sl_status_t sc;
-  app_connection = connection;
-  // Indication or notification enabled.
-  if (sl_bt_gatt_disable != client_config) {
-    // Start timer used for periodic indications.
-    sc = app_timer_start(&app_periodic_timer,
-                         SL_BT_HT_MEASUREMENT_INTERVAL_SEC * 1000,
-                         app_periodic_timer_cb,
-                         NULL,
-                         true);
-    app_assert_status(sc);
-    // Send first indication.
-    app_periodic_timer_cb(&app_periodic_timer, NULL);
-  }
-  // Indications disabled.
-  else {
-    // Stop timer used for periodic indications.
-    (void)app_timer_stop(&app_periodic_timer);
-  }
-}
-
-/**************************************************************************//**
- * Simple Button
- * Button state changed callback
- * @param[in] handle Button event handle
- *****************************************************************************/
 void sl_button_on_change(const sl_button_t *handle)
 {
-  // Button pressed.
-  if (sl_button_get_state(handle) == SL_SIMPLE_BUTTON_PRESSED) {
-    if (&sl_button_btn0 == handle) {
-      app_btn0_pressed = true;
+    if (handle == &sl_button_btn0) {
+
+        if (sl_button_get_state(handle) == SL_SIMPLE_BUTTON_PRESSED) {
+
+            // Capture pulse timestamp.
+            uint32_t timestamp = sl_sleeptimer_get_tick_count();
+
+            // Publish timestamp before setting pending flag.
+            app_btn0_pulse_ticks = timestamp;
+            app_btn0_pulse_pending = true;
+
+            app_log_info("PB0: Simulated DRV5012 pulse\r\n");
+        }
     }
-  }
-  // Button released.
-  else if (sl_button_get_state(handle) == SL_SIMPLE_BUTTON_RELEASED) {
-    if (&sl_button_btn0 == handle) {
-      app_btn0_pressed = false;
-    }
-  }
-}
-
-/**************************************************************************//**
- * Timer callback
- * Called periodically to time periodic temperature measurements and indications.
- *****************************************************************************/
-static void app_periodic_timer_cb(app_timer_t *timer, void *data)
-{
-  (void)data;
-  (void)timer;
-  sl_status_t sc;
-  int32_t temperature = 0;
-  uint32_t humidity = 0;
-  float tmp_c = 0.0;
-  // float tmp_f = 0.0;
-
-  // Measure temperature; units are % and milli-Celsius.
-  sc = sl_sensor_rht_get(&humidity, &temperature);
-  if (SL_STATUS_NOT_INITIALIZED == sc) {
-    app_log_info("Relative Humidity and Temperature sensor is not initialized" APP_LOG_NL);
-  } else if (sc != SL_STATUS_OK) {
-    app_log_warning("Invalid RHT reading: %lu %ld" APP_LOG_NL, humidity, temperature);
-  }
-
-  // button 0 pressed: overwrite temperature with -20C.
-  if (app_btn0_pressed) {
-    temperature = -20 * 1000;
-  }
-
-  tmp_c = (float)temperature / 1000;
-  app_log_info("Temperature: %5.2f C" APP_LOG_NL, (double)tmp_c);
-  // Send temperature measurement indication to connected client.
-  sc = sl_bt_ht_temperature_measurement_indicate(app_connection,
-                                                 temperature,
-                                                 false);
-  // Conversion to Fahrenheit: F = C * 1.8 + 32
-  // tmp_f = (float)(temperature*18+320000)/10000;
-  // app_log_info("Temperature: %5.2f F" APP_LOG_NL, tmp_f);
-  // Send temperature measurement indication to connected client.
-  // sc = sl_bt_ht_temperature_measurement_indicate(app_connection,
-  //                                                (temperature*18+320000)/10,
-  //                                                true);
-  if (sc) {
-    app_log_warning("Failed to send temperature measurement indication [0x%04lx]" APP_LOG_NL, sc);
-  }
 }
 
 #ifdef SL_CATALOG_CLI_PRESENT
+
 void hello(sl_cli_command_arg_t *arguments)
 {
-  (void) arguments;
-  bd_addr address;
-  uint8_t address_type;
-  sl_status_t sc = sl_bt_gap_get_identity_address(&address, &address_type);
-  app_assert_status(sc);
-  app_log_info("Bluetooth %s address: %02X:%02X:%02X:%02X:%02X:%02X" APP_LOG_NL,
-               address_type ? "static random" : "public device",
-               address.addr[5],
-               address.addr[4],
-               address.addr[3],
-               address.addr[2],
-               address.addr[1],
-               address.addr[0]);
+    (void)arguments;
+
+    bd_addr address;
+    uint8_t address_type;
+
+    sl_status_t sc = sl_bt_gap_get_identity_address(
+        &address,
+        &address_type
+    );
+    app_assert_status(sc);
+
+    app_log_info(
+        "Bluetooth address: %02X:%02X:%02X:%02X:%02X:%02X\r\n",
+        address.addr[5],
+        address.addr[4],
+        address.addr[3],
+        address.addr[2],
+        address.addr[1],
+        address.addr[0]
+    );
 }
-#endif // SL_CATALOG_CLI_PRESENT
+
+#endif

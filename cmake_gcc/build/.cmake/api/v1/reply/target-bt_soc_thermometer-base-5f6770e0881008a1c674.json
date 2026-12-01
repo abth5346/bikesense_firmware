@@ -667,7 +667,8 @@
 			"sourceIndexes" : 
 			[
 				0,
-				1
+				1,
+				2
 			]
 		}
 	],
@@ -939,14 +940,14 @@
 			"sourceIndexes" : 
 			[
 				0,
-				1
+				1,
+				2
 			]
 		},
 		{
 			"name" : "Object Libraries",
 			"sourceIndexes" : 
 			[
-				2,
 				3,
 				4,
 				5,
@@ -1158,7 +1159,8 @@
 				211,
 				212,
 				213,
-				214
+				214,
+				215
 			]
 		}
 	],
@@ -1174,6 +1176,12 @@
 			"backtrace" : 8,
 			"compileGroupIndex" : 0,
 			"path" : "C:/Users/blcth/SimplicityStudio/v6_workspace/bt_soc_thermometer/ble_service.c",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 8,
+			"compileGroupIndex" : 0,
+			"path" : "C:/Users/blcth/SimplicityStudio/v6_workspace/bt_soc_thermometer/bmi323.c",
 			"sourceGroupIndex" : 0
 		},
 		{

@@ -37,9 +37,7 @@ extern "C" {
 
 #include "sl_i2cspm.h"
 
-
 #define SL_I2CSPM_SENSOR_PRESENT
-
 
 extern sl_i2cspm_t *sl_i2cspm_sensor;
 

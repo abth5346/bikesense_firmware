@@ -55,13 +55,13 @@
 // <i2c signal=SCL,SDA> SL_I2CSPM_SENSOR
 // $[I2C_SL_I2CSPM_SENSOR]
 #ifndef SL_I2CSPM_SENSOR_PERIPHERAL             
-#define SL_I2CSPM_SENSOR_PERIPHERAL              I2C1
+#define SL_I2CSPM_SENSOR_PERIPHERAL              I2C0
 #endif
 #ifndef SL_I2CSPM_SENSOR_PERIPHERAL_NO          
-#define SL_I2CSPM_SENSOR_PERIPHERAL_NO           1
+#define SL_I2CSPM_SENSOR_PERIPHERAL_NO           0
 #endif
 
-// I2C1 SCL on PC05
+// I2C0 SCL on PC05
 #ifndef SL_I2CSPM_SENSOR_SCL_PORT               
 #define SL_I2CSPM_SENSOR_SCL_PORT                SL_GPIO_PORT_C
 #endif
@@ -69,7 +69,7 @@
 #define SL_I2CSPM_SENSOR_SCL_PIN                 5
 #endif
 
-// I2C1 SDA on PC07
+// I2C0 SDA on PC07
 #ifndef SL_I2CSPM_SENSOR_SDA_PORT               
 #define SL_I2CSPM_SENSOR_SDA_PORT                SL_GPIO_PORT_C
 #endif
