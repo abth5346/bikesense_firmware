@@ -13,7 +13,7 @@ DocumentNamespace: https://silabs.com
 
 ## Creation Information
 Creator: Organization: Silicon Laboratories, Inc.
-Created: 2026-11-12T16:53:29Z
+Created: 2026-12-07T21:33:35Z
 ## Relationships
 Relationship: SPDXRef-DOCUMENT DESCRIBES SPDXRef-silabs.simplicity_sdk-2026.6.2
 
@@ -27,7 +27,6 @@ PackageSupplier: Organization: Silicon Laboratories, Inc.
 ## Relationships
 Relationship: SPDXRef-silabs.simplicity_sdk-2026.6.2 CONTAINS SPDXRef-silabs.simplicity_sdk-2026.6.2-EFR32MG24B220F1536IM48
 Relationship: SPDXRef-silabs.simplicity_sdk-2026.6.2 CONTAINS SPDXRef-silabs.simplicity_sdk-2026.6.2-app_assert
-Relationship: SPDXRef-silabs.simplicity_sdk-2026.6.2 CONTAINS SPDXRef-silabs.simplicity_sdk-2026.6.2-app_log
 Relationship: SPDXRef-silabs.simplicity_sdk-2026.6.2 CONTAINS SPDXRef-silabs.simplicity_sdk-2026.6.2-app_os_helper
 Relationship: SPDXRef-silabs.simplicity_sdk-2026.6.2 CONTAINS SPDXRef-silabs.simplicity_sdk-2026.6.2-app_timer
 Relationship: SPDXRef-silabs.simplicity_sdk-2026.6.2 CONTAINS SPDXRef-silabs.simplicity_sdk-2026.6.2-bluetooth_feature_gatt_server
@@ -38,7 +37,6 @@ Relationship: SPDXRef-silabs.simplicity_sdk-2026.6.2 CONTAINS SPDXRef-silabs.sim
 Relationship: SPDXRef-silabs.simplicity_sdk-2026.6.2 CONTAINS SPDXRef-silabs.simplicity_sdk-2026.6.2-bluetooth_stack
 Relationship: SPDXRef-silabs.simplicity_sdk-2026.6.2 CONTAINS SPDXRef-silabs.simplicity_sdk-2026.6.2-brd4002a
 Relationship: SPDXRef-silabs.simplicity_sdk-2026.6.2 CONTAINS SPDXRef-silabs.simplicity_sdk-2026.6.2-brd4187c
-Relationship: SPDXRef-silabs.simplicity_sdk-2026.6.2 CONTAINS SPDXRef-silabs.simplicity_sdk-2026.6.2-cli
 Relationship: SPDXRef-silabs.simplicity_sdk-2026.6.2 CONTAINS SPDXRef-silabs.simplicity_sdk-2026.6.2-clock_manager
 Relationship: SPDXRef-silabs.simplicity_sdk-2026.6.2 CONTAINS SPDXRef-silabs.simplicity_sdk-2026.6.2-device_init
 Relationship: SPDXRef-silabs.simplicity_sdk-2026.6.2 CONTAINS SPDXRef-silabs.simplicity_sdk-2026.6.2-gatt_configuration
@@ -46,7 +44,6 @@ Relationship: SPDXRef-silabs.simplicity_sdk-2026.6.2 CONTAINS SPDXRef-silabs.sim
 Relationship: SPDXRef-silabs.simplicity_sdk-2026.6.2 CONTAINS SPDXRef-silabs.simplicity_sdk-2026.6.2-health_thermometer
 Relationship: SPDXRef-silabs.simplicity_sdk-2026.6.2 CONTAINS SPDXRef-silabs.simplicity_sdk-2026.6.2-i2cspm
 Relationship: SPDXRef-silabs.simplicity_sdk-2026.6.2 CONTAINS SPDXRef-silabs.simplicity_sdk-2026.6.2-mpu
-Relationship: SPDXRef-silabs.simplicity_sdk-2026.6.2 CONTAINS SPDXRef-silabs.simplicity_sdk-2026.6.2-printf
 Relationship: SPDXRef-silabs.simplicity_sdk-2026.6.2 CONTAINS SPDXRef-silabs.simplicity_sdk-2026.6.2-rail_util_pti
 Relationship: SPDXRef-silabs.simplicity_sdk-2026.6.2 CONTAINS SPDXRef-silabs.simplicity_sdk-2026.6.2-sensor_rht
 Relationship: SPDXRef-silabs.simplicity_sdk-2026.6.2 CONTAINS SPDXRef-silabs.simplicity_sdk-2026.6.2-simple_button
@@ -80,7 +77,6 @@ Relationship: SPDXRef-silabs.simplicity_sdk-2026.6.2 CONTAINS SPDXRef-silabs.sim
 Relationship: SPDXRef-silabs.simplicity_sdk-2026.6.2 CONTAINS SPDXRef-silabs.simplicity_sdk-2026.6.2-board_control
 Relationship: SPDXRef-silabs.simplicity_sdk-2026.6.2 CONTAINS SPDXRef-silabs.simplicity_sdk-2026.6.2-brd4187c_config
 Relationship: SPDXRef-silabs.simplicity_sdk-2026.6.2 CONTAINS SPDXRef-silabs.simplicity_sdk-2026.6.2-button
-Relationship: SPDXRef-silabs.simplicity_sdk-2026.6.2 CONTAINS SPDXRef-silabs.simplicity_sdk-2026.6.2-cli_core
 Relationship: SPDXRef-silabs.simplicity_sdk-2026.6.2 CONTAINS SPDXRef-silabs.simplicity_sdk-2026.6.2-clock_manager_init_hal_s2
 Relationship: SPDXRef-silabs.simplicity_sdk-2026.6.2 CONTAINS SPDXRef-silabs.simplicity_sdk-2026.6.2-clock_manager_runtime
 Relationship: SPDXRef-silabs.simplicity_sdk-2026.6.2 CONTAINS SPDXRef-silabs.simplicity_sdk-2026.6.2-clock_manager_runtime_hal_s2
@@ -142,12 +138,6 @@ Relationship: SPDXRef-silabs.simplicity_sdk-2026.6.2 CONTAINS SPDXRef-silabs.sim
 Relationship: SPDXRef-silabs.simplicity_sdk-2026.6.2 CONTAINS SPDXRef-silabs.simplicity_sdk-2026.6.2-i2cspm_core
 Relationship: SPDXRef-silabs.simplicity_sdk-2026.6.2 CONTAINS SPDXRef-silabs.simplicity_sdk-2026.6.2-interrupt_manager
 Relationship: SPDXRef-silabs.simplicity_sdk-2026.6.2 CONTAINS SPDXRef-silabs.simplicity_sdk-2026.6.2-interrupt_manager_cortexm
-Relationship: SPDXRef-silabs.simplicity_sdk-2026.6.2 CONTAINS SPDXRef-silabs.simplicity_sdk-2026.6.2-iostream
-Relationship: SPDXRef-silabs.simplicity_sdk-2026.6.2 CONTAINS SPDXRef-silabs.simplicity_sdk-2026.6.2-iostream_eusart
-Relationship: SPDXRef-silabs.simplicity_sdk-2026.6.2 CONTAINS SPDXRef-silabs.simplicity_sdk-2026.6.2-iostream_eusart_core
-Relationship: SPDXRef-silabs.simplicity_sdk-2026.6.2 CONTAINS SPDXRef-silabs.simplicity_sdk-2026.6.2-iostream_retarget_stdio
-Relationship: SPDXRef-silabs.simplicity_sdk-2026.6.2 CONTAINS SPDXRef-silabs.simplicity_sdk-2026.6.2-iostream_stdlib_config
-Relationship: SPDXRef-silabs.simplicity_sdk-2026.6.2 CONTAINS SPDXRef-silabs.simplicity_sdk-2026.6.2-iostream_uart_common
 Relationship: SPDXRef-silabs.simplicity_sdk-2026.6.2 CONTAINS SPDXRef-silabs.simplicity_sdk-2026.6.2-mbedtls_config
 Relationship: SPDXRef-silabs.simplicity_sdk-2026.6.2 CONTAINS SPDXRef-silabs.simplicity_sdk-2026.6.2-mbedtls_slcrypto
 Relationship: SPDXRef-silabs.simplicity_sdk-2026.6.2 CONTAINS SPDXRef-silabs.simplicity_sdk-2026.6.2-mbedtls_slcrypto_driver
@@ -207,7 +197,6 @@ Relationship: SPDXRef-silabs.simplicity_sdk-2026.6.2 CONTAINS SPDXRef-silabs.sim
 Relationship: SPDXRef-silabs.simplicity_sdk-2026.6.2 CONTAINS SPDXRef-silabs.simplicity_sdk-2026.6.2-sl_rail_util_power_manager_init
 Relationship: SPDXRef-silabs.simplicity_sdk-2026.6.2 CONTAINS SPDXRef-silabs.simplicity_sdk-2026.6.2-sl_rail_util_pti
 Relationship: SPDXRef-silabs.simplicity_sdk-2026.6.2 CONTAINS SPDXRef-silabs.simplicity_sdk-2026.6.2-sl_rail_util_sequencer
-Relationship: SPDXRef-silabs.simplicity_sdk-2026.6.2 CONTAINS SPDXRef-silabs.simplicity_sdk-2026.6.2-sl_string
 Relationship: SPDXRef-silabs.simplicity_sdk-2026.6.2 CONTAINS SPDXRef-silabs.simplicity_sdk-2026.6.2-sleeptimer
 Relationship: SPDXRef-silabs.simplicity_sdk-2026.6.2 CONTAINS SPDXRef-silabs.simplicity_sdk-2026.6.2-sleeptimer_cortexm
 Relationship: SPDXRef-silabs.simplicity_sdk-2026.6.2 CONTAINS SPDXRef-silabs.simplicity_sdk-2026.6.2-sli_crypto
@@ -242,17 +231,6 @@ PackageSupplier: Organization: Silicon Laboratories, Inc.
 PackageLicenseConcluded: Zlib
 ## Relationships
 Relationship: SPDXRef-silabs.simplicity_sdk-2026.6.2-app_assert CONTAINED_BY SPDXRef-silabs.simplicity_sdk-2026.6.2
-
-## Package Information
-PackageName: Log
-SPDXID: SPDXRef-silabs.simplicity_sdk-2026.6.2-app_log
-PackageVersion: 2026.6.2
-PrimaryPackagePurpose: LIBRARY
-PackageDownloadLocation: NOASSERTION
-PackageSupplier: Organization: Silicon Laboratories, Inc.
-PackageLicenseConcluded: Zlib
-## Relationships
-Relationship: SPDXRef-silabs.simplicity_sdk-2026.6.2-app_log CONTAINED_BY SPDXRef-silabs.simplicity_sdk-2026.6.2
 
 ## Package Information
 PackageName: Application OS helper
@@ -365,17 +343,6 @@ PackageLicenseConcluded: Zlib
 Relationship: SPDXRef-silabs.simplicity_sdk-2026.6.2-brd4187c CONTAINED_BY SPDXRef-silabs.simplicity_sdk-2026.6.2
 
 ## Package Information
-PackageName: CLI Instance(s)
-SPDXID: SPDXRef-silabs.simplicity_sdk-2026.6.2-cli
-PackageVersion: 2026.6.2
-PrimaryPackagePurpose: LIBRARY
-PackageDownloadLocation: NOASSERTION
-PackageSupplier: Organization: Silicon Laboratories, Inc.
-PackageLicenseConcluded: Zlib
-## Relationships
-Relationship: SPDXRef-silabs.simplicity_sdk-2026.6.2-cli CONTAINED_BY SPDXRef-silabs.simplicity_sdk-2026.6.2
-
-## Package Information
 PackageName: Clock Manager
 SPDXID: SPDXRef-silabs.simplicity_sdk-2026.6.2-clock_manager
 PackageVersion: 2026.6.2
@@ -451,17 +418,6 @@ PackageSupplier: Organization: Silicon Laboratories, Inc.
 PackageLicenseConcluded: Zlib
 ## Relationships
 Relationship: SPDXRef-silabs.simplicity_sdk-2026.6.2-mpu CONTAINED_BY SPDXRef-silabs.simplicity_sdk-2026.6.2
-
-## Package Information
-PackageName: Tiny printf
-SPDXID: SPDXRef-silabs.simplicity_sdk-2026.6.2-printf
-PackageVersion: 2026.6.2
-PrimaryPackagePurpose: LIBRARY
-PackageDownloadLocation: NOASSERTION
-PackageSupplier: Organization: Silicon Laboratories, Inc.
-PackageLicenseConcluded: MIT
-## Relationships
-Relationship: SPDXRef-silabs.simplicity_sdk-2026.6.2-printf CONTAINED_BY SPDXRef-silabs.simplicity_sdk-2026.6.2
 
 ## Package Information
 PackageName: RAIL Utility, PTI (RAIL 2.x)
@@ -825,17 +781,6 @@ PackageSupplier: Organization: Silicon Laboratories, Inc.
 PackageLicenseConcluded: Zlib
 ## Relationships
 Relationship: SPDXRef-silabs.simplicity_sdk-2026.6.2-button CONTAINED_BY SPDXRef-silabs.simplicity_sdk-2026.6.2
-
-## Package Information
-PackageName: CLI Global Configuration
-SPDXID: SPDXRef-silabs.simplicity_sdk-2026.6.2-cli_core
-PackageVersion: 2026.6.2
-PrimaryPackagePurpose: LIBRARY
-PackageDownloadLocation: NOASSERTION
-PackageSupplier: Organization: Silicon Laboratories, Inc.
-PackageLicenseConcluded: Zlib
-## Relationships
-Relationship: SPDXRef-silabs.simplicity_sdk-2026.6.2-cli_core CONTAINED_BY SPDXRef-silabs.simplicity_sdk-2026.6.2
 
 ## Package Information
 PackageName: Clock Manager Init HAL Series 2
@@ -1524,72 +1469,6 @@ PackageLicenseConcluded: Zlib
 Relationship: SPDXRef-silabs.simplicity_sdk-2026.6.2-interrupt_manager_cortexm CONTAINED_BY SPDXRef-silabs.simplicity_sdk-2026.6.2
 
 ## Package Information
-PackageName: IO Stream
-SPDXID: SPDXRef-silabs.simplicity_sdk-2026.6.2-iostream
-PackageVersion: 2026.6.2
-PrimaryPackagePurpose: LIBRARY
-PackageDownloadLocation: NOASSERTION
-PackageSupplier: Organization: Silicon Laboratories, Inc.
-PackageLicenseConcluded: Zlib
-## Relationships
-Relationship: SPDXRef-silabs.simplicity_sdk-2026.6.2-iostream CONTAINED_BY SPDXRef-silabs.simplicity_sdk-2026.6.2
-
-## Package Information
-PackageName: IO Stream: EUSART
-SPDXID: SPDXRef-silabs.simplicity_sdk-2026.6.2-iostream_eusart
-PackageVersion: 2026.6.2
-PrimaryPackagePurpose: LIBRARY
-PackageDownloadLocation: NOASSERTION
-PackageSupplier: Organization: Silicon Laboratories, Inc.
-PackageLicenseConcluded: Zlib
-## Relationships
-Relationship: SPDXRef-silabs.simplicity_sdk-2026.6.2-iostream_eusart CONTAINED_BY SPDXRef-silabs.simplicity_sdk-2026.6.2
-
-## Package Information
-PackageName: IO Stream: EUSART Core
-SPDXID: SPDXRef-silabs.simplicity_sdk-2026.6.2-iostream_eusart_core
-PackageVersion: 2026.6.2
-PrimaryPackagePurpose: LIBRARY
-PackageDownloadLocation: NOASSERTION
-PackageSupplier: Organization: Silicon Laboratories, Inc.
-PackageLicenseConcluded: Zlib
-## Relationships
-Relationship: SPDXRef-silabs.simplicity_sdk-2026.6.2-iostream_eusart_core CONTAINED_BY SPDXRef-silabs.simplicity_sdk-2026.6.2
-
-## Package Information
-PackageName: IO Stream: Retarget STDIO
-SPDXID: SPDXRef-silabs.simplicity_sdk-2026.6.2-iostream_retarget_stdio
-PackageVersion: 2026.6.2
-PrimaryPackagePurpose: LIBRARY
-PackageDownloadLocation: NOASSERTION
-PackageSupplier: Organization: Silicon Laboratories, Inc.
-PackageLicenseConcluded: Zlib
-## Relationships
-Relationship: SPDXRef-silabs.simplicity_sdk-2026.6.2-iostream_retarget_stdio CONTAINED_BY SPDXRef-silabs.simplicity_sdk-2026.6.2
-
-## Package Information
-PackageName: IO Stream: STDLIB Configuration
-SPDXID: SPDXRef-silabs.simplicity_sdk-2026.6.2-iostream_stdlib_config
-PackageVersion: 2026.6.2
-PrimaryPackagePurpose: LIBRARY
-PackageDownloadLocation: NOASSERTION
-PackageSupplier: Organization: Silicon Laboratories, Inc.
-PackageLicenseConcluded: Zlib
-## Relationships
-Relationship: SPDXRef-silabs.simplicity_sdk-2026.6.2-iostream_stdlib_config CONTAINED_BY SPDXRef-silabs.simplicity_sdk-2026.6.2
-
-## Package Information
-PackageName: IO Stream: Common code for UART-type streams
-SPDXID: SPDXRef-silabs.simplicity_sdk-2026.6.2-iostream_uart_common
-PackageVersion: 2026.6.2
-PrimaryPackagePurpose: LIBRARY
-PackageDownloadLocation: NOASSERTION
-PackageSupplier: Organization: Silicon Laboratories, Inc.
-PackageLicenseConcluded: Zlib
-## Relationships
-Relationship: SPDXRef-silabs.simplicity_sdk-2026.6.2-iostream_uart_common CONTAINED_BY SPDXRef-silabs.simplicity_sdk-2026.6.2
-
-## Package Information
 PackageName: Configuration
 SPDXID: SPDXRef-silabs.simplicity_sdk-2026.6.2-mbedtls_config
 PackageVersion: 2026.6.2
@@ -2237,17 +2116,6 @@ PackageSupplier: Organization: Silicon Laboratories, Inc.
 PackageLicenseConcluded: Zlib
 ## Relationships
 Relationship: SPDXRef-silabs.simplicity_sdk-2026.6.2-sl_rail_util_sequencer CONTAINED_BY SPDXRef-silabs.simplicity_sdk-2026.6.2
-
-## Package Information
-PackageName: String Functions
-SPDXID: SPDXRef-silabs.simplicity_sdk-2026.6.2-sl_string
-PackageVersion: 2026.6.2
-PrimaryPackagePurpose: LIBRARY
-PackageDownloadLocation: NOASSERTION
-PackageSupplier: Organization: Silicon Laboratories, Inc.
-PackageLicenseConcluded: Zlib
-## Relationships
-Relationship: SPDXRef-silabs.simplicity_sdk-2026.6.2-sl_string CONTAINED_BY SPDXRef-silabs.simplicity_sdk-2026.6.2
 
 ## Package Information
 PackageName: Sleep Timer

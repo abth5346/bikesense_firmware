@@ -5,7 +5,7 @@
   "name" : "Silicon-Laboratories",
   "documentNamespace" : "https://silabs.com",
   "creationInfo" : {
-    "created" : "2026-11-12T16:53:29Z",
+    "created" : "2026-12-07T21:33:35Z",
     "creators" : [ "Tool: Silicon Labs Configuration Tooling" ]
   },
   "comment" : "TERMS OF USE - SILICON LABORATORIES INC.\n(With respect to Silicon Labs software components, this Software Bill of Materials (SBOM) is based upon Silicon Labs'\nreview and analysis of the code version when released.  It is provided \"AS IS\" and does not modify, change or alter\nthe terms or conditions of your use of Silicon Labs' software and/or SDKs based upon license terms and/or agreements\nassociated with this software or SDKs when distributed to you, received by you, or installed by you.  Further, no\nwarranties or obligations are created by this SBOM.  It is your obligation to comply with the terms of licenses\nreferenced in this SBOM.)",
@@ -28,14 +28,6 @@
   }, {
     "SPDXID" : "SPDXRef-silabs.simplicity_sdk-2026.6.2-app_assert",
     "name" : "Assert",
-    "versionInfo" : "2026.6.2",
-    "primaryPackagePurpose" : "LIBRARY",
-    "downloadLocation" : "NOASSERTION",
-    "supplier" : "Organization: Silicon Laboratories, Inc.",
-    "licenseConcluded" : "Zlib"
-  }, {
-    "SPDXID" : "SPDXRef-silabs.simplicity_sdk-2026.6.2-app_log",
-    "name" : "Log",
     "versionInfo" : "2026.6.2",
     "primaryPackagePurpose" : "LIBRARY",
     "downloadLocation" : "NOASSERTION",
@@ -122,14 +114,6 @@
     "supplier" : "Organization: Silicon Laboratories, Inc.",
     "licenseConcluded" : "Zlib"
   }, {
-    "SPDXID" : "SPDXRef-silabs.simplicity_sdk-2026.6.2-cli",
-    "name" : "CLI Instance(s)",
-    "versionInfo" : "2026.6.2",
-    "primaryPackagePurpose" : "LIBRARY",
-    "downloadLocation" : "NOASSERTION",
-    "supplier" : "Organization: Silicon Laboratories, Inc.",
-    "licenseConcluded" : "Zlib"
-  }, {
     "SPDXID" : "SPDXRef-silabs.simplicity_sdk-2026.6.2-clock_manager",
     "name" : "Clock Manager",
     "versionInfo" : "2026.6.2",
@@ -185,14 +169,6 @@
     "downloadLocation" : "NOASSERTION",
     "supplier" : "Organization: Silicon Laboratories, Inc.",
     "licenseConcluded" : "Zlib"
-  }, {
-    "SPDXID" : "SPDXRef-silabs.simplicity_sdk-2026.6.2-printf",
-    "name" : "Tiny printf",
-    "versionInfo" : "2026.6.2",
-    "primaryPackagePurpose" : "LIBRARY",
-    "downloadLocation" : "NOASSERTION",
-    "supplier" : "Organization: Silicon Laboratories, Inc.",
-    "licenseConcluded" : "MIT"
   }, {
     "SPDXID" : "SPDXRef-silabs.simplicity_sdk-2026.6.2-rail_util_pti",
     "name" : "RAIL Utility, PTI (RAIL 2.x)",
@@ -452,14 +428,6 @@
   }, {
     "SPDXID" : "SPDXRef-silabs.simplicity_sdk-2026.6.2-button",
     "name" : "Generic Button API",
-    "versionInfo" : "2026.6.2",
-    "primaryPackagePurpose" : "LIBRARY",
-    "downloadLocation" : "NOASSERTION",
-    "supplier" : "Organization: Silicon Laboratories, Inc.",
-    "licenseConcluded" : "Zlib"
-  }, {
-    "SPDXID" : "SPDXRef-silabs.simplicity_sdk-2026.6.2-cli_core",
-    "name" : "CLI Global Configuration",
     "versionInfo" : "2026.6.2",
     "primaryPackagePurpose" : "LIBRARY",
     "downloadLocation" : "NOASSERTION",
@@ -969,54 +937,6 @@
     "supplier" : "Organization: Silicon Laboratories, Inc.",
     "licenseConcluded" : "Zlib"
   }, {
-    "SPDXID" : "SPDXRef-silabs.simplicity_sdk-2026.6.2-iostream",
-    "name" : "IO Stream",
-    "versionInfo" : "2026.6.2",
-    "primaryPackagePurpose" : "LIBRARY",
-    "downloadLocation" : "NOASSERTION",
-    "supplier" : "Organization: Silicon Laboratories, Inc.",
-    "licenseConcluded" : "Zlib"
-  }, {
-    "SPDXID" : "SPDXRef-silabs.simplicity_sdk-2026.6.2-iostream_eusart",
-    "name" : "IO Stream: EUSART",
-    "versionInfo" : "2026.6.2",
-    "primaryPackagePurpose" : "LIBRARY",
-    "downloadLocation" : "NOASSERTION",
-    "supplier" : "Organization: Silicon Laboratories, Inc.",
-    "licenseConcluded" : "Zlib"
-  }, {
-    "SPDXID" : "SPDXRef-silabs.simplicity_sdk-2026.6.2-iostream_eusart_core",
-    "name" : "IO Stream: EUSART Core",
-    "versionInfo" : "2026.6.2",
-    "primaryPackagePurpose" : "LIBRARY",
-    "downloadLocation" : "NOASSERTION",
-    "supplier" : "Organization: Silicon Laboratories, Inc.",
-    "licenseConcluded" : "Zlib"
-  }, {
-    "SPDXID" : "SPDXRef-silabs.simplicity_sdk-2026.6.2-iostream_retarget_stdio",
-    "name" : "IO Stream: Retarget STDIO",
-    "versionInfo" : "2026.6.2",
-    "primaryPackagePurpose" : "LIBRARY",
-    "downloadLocation" : "NOASSERTION",
-    "supplier" : "Organization: Silicon Laboratories, Inc.",
-    "licenseConcluded" : "Zlib"
-  }, {
-    "SPDXID" : "SPDXRef-silabs.simplicity_sdk-2026.6.2-iostream_stdlib_config",
-    "name" : "IO Stream: STDLIB Configuration",
-    "versionInfo" : "2026.6.2",
-    "primaryPackagePurpose" : "LIBRARY",
-    "downloadLocation" : "NOASSERTION",
-    "supplier" : "Organization: Silicon Laboratories, Inc.",
-    "licenseConcluded" : "Zlib"
-  }, {
-    "SPDXID" : "SPDXRef-silabs.simplicity_sdk-2026.6.2-iostream_uart_common",
-    "name" : "IO Stream: Common code for UART-type streams",
-    "versionInfo" : "2026.6.2",
-    "primaryPackagePurpose" : "LIBRARY",
-    "downloadLocation" : "NOASSERTION",
-    "supplier" : "Organization: Silicon Laboratories, Inc.",
-    "licenseConcluded" : "Zlib"
-  }, {
     "SPDXID" : "SPDXRef-silabs.simplicity_sdk-2026.6.2-mbedtls_config",
     "name" : "Configuration",
     "versionInfo" : "2026.6.2",
@@ -1489,14 +1409,6 @@
     "supplier" : "Organization: Silicon Laboratories, Inc.",
     "licenseConcluded" : "Zlib"
   }, {
-    "SPDXID" : "SPDXRef-silabs.simplicity_sdk-2026.6.2-sl_string",
-    "name" : "String Functions",
-    "versionInfo" : "2026.6.2",
-    "primaryPackagePurpose" : "LIBRARY",
-    "downloadLocation" : "NOASSERTION",
-    "supplier" : "Organization: Silicon Laboratories, Inc.",
-    "licenseConcluded" : "Zlib"
-  }, {
     "SPDXID" : "SPDXRef-silabs.simplicity_sdk-2026.6.2-sleeptimer",
     "name" : "Sleep Timer",
     "versionInfo" : "2026.6.2",
@@ -1607,10 +1519,6 @@
     "relationshipType" : "CONTAINS"
   }, {
     "spdxElementId" : "SPDXRef-silabs.simplicity_sdk-2026.6.2",
-    "relatedSpdxElement" : "SPDXRef-silabs.simplicity_sdk-2026.6.2-app_log",
-    "relationshipType" : "CONTAINS"
-  }, {
-    "spdxElementId" : "SPDXRef-silabs.simplicity_sdk-2026.6.2",
     "relatedSpdxElement" : "SPDXRef-silabs.simplicity_sdk-2026.6.2-app_os_helper",
     "relationshipType" : "CONTAINS"
   }, {
@@ -1651,10 +1559,6 @@
     "relationshipType" : "CONTAINS"
   }, {
     "spdxElementId" : "SPDXRef-silabs.simplicity_sdk-2026.6.2",
-    "relatedSpdxElement" : "SPDXRef-silabs.simplicity_sdk-2026.6.2-cli",
-    "relationshipType" : "CONTAINS"
-  }, {
-    "spdxElementId" : "SPDXRef-silabs.simplicity_sdk-2026.6.2",
     "relatedSpdxElement" : "SPDXRef-silabs.simplicity_sdk-2026.6.2-clock_manager",
     "relationshipType" : "CONTAINS"
   }, {
@@ -1680,10 +1584,6 @@
   }, {
     "spdxElementId" : "SPDXRef-silabs.simplicity_sdk-2026.6.2",
     "relatedSpdxElement" : "SPDXRef-silabs.simplicity_sdk-2026.6.2-mpu",
-    "relationshipType" : "CONTAINS"
-  }, {
-    "spdxElementId" : "SPDXRef-silabs.simplicity_sdk-2026.6.2",
-    "relatedSpdxElement" : "SPDXRef-silabs.simplicity_sdk-2026.6.2-printf",
     "relationshipType" : "CONTAINS"
   }, {
     "spdxElementId" : "SPDXRef-silabs.simplicity_sdk-2026.6.2",
@@ -1816,10 +1716,6 @@
   }, {
     "spdxElementId" : "SPDXRef-silabs.simplicity_sdk-2026.6.2",
     "relatedSpdxElement" : "SPDXRef-silabs.simplicity_sdk-2026.6.2-button",
-    "relationshipType" : "CONTAINS"
-  }, {
-    "spdxElementId" : "SPDXRef-silabs.simplicity_sdk-2026.6.2",
-    "relatedSpdxElement" : "SPDXRef-silabs.simplicity_sdk-2026.6.2-cli_core",
     "relationshipType" : "CONTAINS"
   }, {
     "spdxElementId" : "SPDXRef-silabs.simplicity_sdk-2026.6.2",
@@ -2071,30 +1967,6 @@
     "relationshipType" : "CONTAINS"
   }, {
     "spdxElementId" : "SPDXRef-silabs.simplicity_sdk-2026.6.2",
-    "relatedSpdxElement" : "SPDXRef-silabs.simplicity_sdk-2026.6.2-iostream",
-    "relationshipType" : "CONTAINS"
-  }, {
-    "spdxElementId" : "SPDXRef-silabs.simplicity_sdk-2026.6.2",
-    "relatedSpdxElement" : "SPDXRef-silabs.simplicity_sdk-2026.6.2-iostream_eusart",
-    "relationshipType" : "CONTAINS"
-  }, {
-    "spdxElementId" : "SPDXRef-silabs.simplicity_sdk-2026.6.2",
-    "relatedSpdxElement" : "SPDXRef-silabs.simplicity_sdk-2026.6.2-iostream_eusart_core",
-    "relationshipType" : "CONTAINS"
-  }, {
-    "spdxElementId" : "SPDXRef-silabs.simplicity_sdk-2026.6.2",
-    "relatedSpdxElement" : "SPDXRef-silabs.simplicity_sdk-2026.6.2-iostream_retarget_stdio",
-    "relationshipType" : "CONTAINS"
-  }, {
-    "spdxElementId" : "SPDXRef-silabs.simplicity_sdk-2026.6.2",
-    "relatedSpdxElement" : "SPDXRef-silabs.simplicity_sdk-2026.6.2-iostream_stdlib_config",
-    "relationshipType" : "CONTAINS"
-  }, {
-    "spdxElementId" : "SPDXRef-silabs.simplicity_sdk-2026.6.2",
-    "relatedSpdxElement" : "SPDXRef-silabs.simplicity_sdk-2026.6.2-iostream_uart_common",
-    "relationshipType" : "CONTAINS"
-  }, {
-    "spdxElementId" : "SPDXRef-silabs.simplicity_sdk-2026.6.2",
     "relatedSpdxElement" : "SPDXRef-silabs.simplicity_sdk-2026.6.2-mbedtls_config",
     "relationshipType" : "CONTAINS"
   }, {
@@ -2328,10 +2200,6 @@
   }, {
     "spdxElementId" : "SPDXRef-silabs.simplicity_sdk-2026.6.2",
     "relatedSpdxElement" : "SPDXRef-silabs.simplicity_sdk-2026.6.2-sl_rail_util_sequencer",
-    "relationshipType" : "CONTAINS"
-  }, {
-    "spdxElementId" : "SPDXRef-silabs.simplicity_sdk-2026.6.2",
-    "relatedSpdxElement" : "SPDXRef-silabs.simplicity_sdk-2026.6.2-sl_string",
     "relationshipType" : "CONTAINS"
   }, {
     "spdxElementId" : "SPDXRef-silabs.simplicity_sdk-2026.6.2",

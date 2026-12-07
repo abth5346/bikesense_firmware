@@ -6,20 +6,8 @@
 #include "bike_app.h"
 #include "bmi323.h"
 #include "ble_service.h"
-#include "app_log.h"
+#include "bike_debug.h"
 #include "sl_sleeptimer.h"
-
-// =========================================================
-// BikeSense state machine
-// =========================================================
-
-typedef enum {
-    BIKE_STATE_READ_IMU,
-    BIKE_STATE_PROCESS_DATA,
-    BIKE_STATE_SEND_NOTIFICATION
-} bike_state_t;
-
-static bike_state_t bike_state = BIKE_STATE_READ_IMU;
 
 // =========================================================
 // BMI323 status
@@ -27,7 +15,7 @@ static bike_state_t bike_state = BIKE_STATE_READ_IMU;
 
 static bool accel_ok = false;
 
-// Raw acceleration
+// Raw acceleration: newest FIFO sample
 static int16_t accel_x = 0;
 static int16_t accel_y = 0;
 static int16_t accel_z = 0;
@@ -41,32 +29,18 @@ static int16_t accel_z_mg = 0;
 // Telemetry values
 // =========================================================
 
-// Speed is represented in hundredths of km/h.
-// Example: 756 = 7.56 km/h.
-
+// Speed represented in hundredths of km/h.
 static uint16_t speed = 0;
+
 static uint8_t battery = 85;
 static uint8_t terrain = 2;
-
-// =========================================================
-// Notification scheduling
-// =========================================================
-
-static uint8_t notification_counter = 0;
 
 // =========================================================
 // Simulated DRV5012 wheel pulse configuration
 // =========================================================
 
-// Provisional wheel circumference: 2100 mm.
-// One pulse represents one complete wheel revolution.
-
 #define WHEEL_CIRCUMFERENCE_MM 2100U
-
-// Set speed to zero if no wheel pulse is received
-// for this amount of time.
-
-#define WHEEL_STOP_TIMEOUT_MS 10000U
+#define WHEEL_STOP_TIMEOUT_MS  10000U
 
 static bool previous_pulse_valid = false;
 static uint32_t previous_pulse_ticks = 0;
@@ -79,45 +53,57 @@ bool bike_app_init(void)
 {
     uint8_t chip_id = 0;
 
-    app_log_info("\r\n");
-    app_log_info("================================\r\n");
-    app_log_info("BikeSense Application Starting\r\n");
-    app_log_info("================================\r\n");
+    BIKE_LOG("\r\n");
+    BIKE_LOG("================================\r\n");
+    BIKE_LOG("BikeSense Application Starting\r\n");
+    BIKE_LOG("================================\r\n");
 
+    // Verify BMI323 communication
     if (!bmi323_read_chip_id(&chip_id)) {
-        app_log_error("BMI323 communication failed\r\n");
+        BIKE_LOG("BMI323 communication failed\r\n");
         return false;
     }
 
-    app_log_info("BMI323 CHIP_ID: 0x%02X\r\n", chip_id);
+    BIKE_LOG("BMI323 CHIP_ID: 0x%02X\r\n", chip_id);
 
     if (chip_id != BMI323_CHIP_ID) {
-        app_log_error("Incorrect BMI323 chip ID\r\n");
+        BIKE_LOG("Incorrect BMI323 chip ID\r\n");
         return false;
     }
 
-    app_log_info("BMI323 communication: OK\r\n");
+    BIKE_LOG("BMI323 communication: OK\r\n");
 
+    // Configure accelerometer and FIFO
     accel_ok = bmi323_accel_init();
 
     if (!accel_ok) {
-        app_log_error("BMI323 initialization failed\r\n");
+        BIKE_LOG("BMI323 initialization failed\r\n");
         return false;
     }
 
-    app_log_info("BMI323 initialized successfully\r\n");
-    app_log_info("Accelerometer mode initialized\r\n");
+    BIKE_LOG("BMI323 initialized successfully\r\n");
+    BIKE_LOG("Accelerometer: 200 Hz\r\n");
+    BIKE_LOG("FIFO: Accelerometer only\r\n");
+    BIKE_LOG("FIFO burst target: 100 samples\r\n");
 
-    // Reset application state.
-    bike_state = BIKE_STATE_READ_IMU;
-    notification_counter = 0;
-
-    // Reset simulated wheel speed.
+    // Reset telemetry
     speed = 0;
+
+    // Reset wheel tracking
     previous_pulse_valid = false;
     previous_pulse_ticks = 0;
 
-    app_log_info("PB0 simulated DRV5012 ready\r\n");
+    // Reset acceleration
+    accel_x = 0;
+    accel_y = 0;
+    accel_z = 0;
+
+    accel_x_mg = 0;
+    accel_y_mg = 0;
+    accel_z_mg = 0;
+
+    BIKE_LOG("PB0 simulated DRV5012 ready\r\n");
+    BIKE_LOG("BikeSense initialization complete\r\n");
 
     return true;
 }
@@ -128,7 +114,7 @@ bool bike_app_init(void)
 // Called from app_process_action(), not directly from
 // the button callback.
 //
-// One PB0 press = one wheel revolution.
+// One button press = one wheel revolution.
 // =========================================================
 
 void bike_app_register_wheel_pulse(uint32_t timestamp_ticks)
@@ -138,49 +124,41 @@ void bike_app_register_wheel_pulse(uint32_t timestamp_ticks)
 
     uint64_t calculated_speed;
 
-    // First pulse establishes the starting timestamp.
+    // First pulse establishes starting timestamp.
     if (!previous_pulse_valid) {
 
         previous_pulse_ticks = timestamp_ticks;
         previous_pulse_valid = true;
 
-        app_log_info("First wheel pulse recorded\r\n");
+        BIKE_LOG("First wheel pulse recorded\r\n");
 
         return;
     }
 
-    // Calculate elapsed ticks between consecutive pulses.
-    // Unsigned subtraction also handles timer rollover.
+    // Calculate elapsed time between wheel pulses.
     delta_ticks = timestamp_ticks - previous_pulse_ticks;
 
     previous_pulse_ticks = timestamp_ticks;
 
-    // Convert elapsed ticks to milliseconds.
+    // Convert ticks to milliseconds.
     delta_ms = sl_sleeptimer_tick_to_ms(delta_ticks);
 
-    if (delta_ms == 0) {
+    if (delta_ms == 0U) {
         return;
     }
 
-    // Speed in hundredths of km/h:
-    //
-    // speed = circumference(mm) * 360 / elapsed_ms
-    //
-    // Example:
-    // 2100 * 360 / 1000 = 756
-    // 756 = 7.56 km/h
-
+    // Speed in hundredths of km/h.
     calculated_speed =
         ((uint64_t)WHEEL_CIRCUMFERENCE_MM * 360U) / delta_ms;
 
-    // Protect uint16_t telemetry field from overflow.
+    // Protect uint16_t from overflow.
     if (calculated_speed > UINT16_MAX) {
         calculated_speed = UINT16_MAX;
     }
 
     speed = (uint16_t)calculated_speed;
 
-    app_log_info(
+    BIKE_LOG(
         "Wheel pulse interval: %lu ms | Speed: %u.%02u km/h\r\n",
         (unsigned long)delta_ms,
         (unsigned int)(speed / 100),
@@ -211,132 +189,93 @@ static void bike_app_check_wheel_timeout(void)
 
     if (elapsed_ms >= WHEEL_STOP_TIMEOUT_MS) {
 
-        if (speed != 0) {
+        if (speed != 0U) {
             speed = 0;
-            app_log_info("Wheel stopped: speed set to 0\r\n");
+
+            BIKE_LOG(
+                "Wheel stopped: speed set to 0\r\n"
+            );
         }
     }
 }
 
 // =========================================================
-// BikeSense application state machine
-// Called every 500 ms from app.c
+// BikeSense application processing
 //
-// READ_IMU + PROCESS_DATA execute every 500 ms.
-// SEND_NOTIFICATION executes every second cycle.
+// Called every 500 ms from app.c.
+//
+// Sequence:
+// 1. Read BMI323 FIFO
+// 2. Process newest XYZ sample
+// 3. Send BLE notification
+//
+// No intentional delay between these operations.
 // =========================================================
 
 void bike_app_process(void)
 {
-    // Check whether simulated wheel movement has stopped.
+    // Check wheel movement timeout.
     bike_app_check_wheel_timeout();
 
-    while (1) {
-
-        switch (bike_state)
-        {
-            // -----------------------------------------
-            // STATE 1: Read IMU
-            // -----------------------------------------
-
-            case BIKE_STATE_READ_IMU:
-
-                if (!accel_ok) {
-                    return;
-                }
-
-                if (!bmi323_read_accel(
-                        &accel_x,
-                        &accel_y,
-                        &accel_z)) {
-
-                    app_log_warning("BMI323 read failed\r\n");
-                    return;
-                }
-
-                bike_state = BIKE_STATE_PROCESS_DATA;
-
-                break;
-
-
-            // -----------------------------------------
-            // STATE 2: Process sensor data
-            // -----------------------------------------
-
-            case BIKE_STATE_PROCESS_DATA:
-
-                accel_x_mg = (int16_t)(
-                    ((int32_t)accel_x * 1000) / BMI323_LSB_PER_G
-                );
-
-                accel_y_mg = (int16_t)(
-                    ((int32_t)accel_y * 1000) / BMI323_LSB_PER_G
-                );
-
-                accel_z_mg = (int16_t)(
-                    ((int32_t)accel_z * 1000) / BMI323_LSB_PER_G
-                );
-
-                app_log_info(
-                    "X: %d mg | Y: %d mg | Z: %d mg\r\n",
-                    (int)accel_x_mg,
-                    (int)accel_y_mg,
-                    (int)accel_z_mg
-                );
-
-                // TODO: Calculate orientation.
-                // TODO: Read battery voltage.
-                // TODO: Classify terrain.
-
-                notification_counter++;
-
-                if (notification_counter >= 2) {
-
-                    notification_counter = 0;
-
-                    bike_state = BIKE_STATE_SEND_NOTIFICATION;
-
-                } else {
-
-                    bike_state = BIKE_STATE_READ_IMU;
-
-                    return;
-                }
-
-                break;
-
-
-            // -----------------------------------------
-            // STATE 3: Send BLE notification
-            // -----------------------------------------
-
-            case BIKE_STATE_SEND_NOTIFICATION:
-
-                ble_service_send_telemetry(
-                    accel_x_mg,
-                    accel_y_mg,
-                    accel_z_mg,
-                    speed,
-                    battery,
-                    terrain
-                );
-
-                app_log_info(
-                    "BLE telemetry sent | Speed: %u.%02u km/h\r\n",
-                    (unsigned int)(speed / 100),
-                    (unsigned int)(speed % 100)
-                );
-
-                bike_state = BIKE_STATE_READ_IMU;
-
-                return;
-
-
-            default:
-
-                bike_state = BIKE_STATE_READ_IMU;
-
-                return;
-        }
+    if (!accel_ok) {
+        return;
     }
+
+    // -----------------------------------------------------
+    // STEP 1: BURST READ BMI323 FIFO
+    // -----------------------------------------------------
+
+    if (!bmi323_read_accel(
+            &accel_x,
+            &accel_y,
+            &accel_z)) {
+
+        BIKE_LOG(
+            "BMI323 FIFO read failed\r\n"
+        );
+
+        return;
+    }
+
+    // -----------------------------------------------------
+    // STEP 2: PROCESS NEWEST ACCELERATION SAMPLE
+    // -----------------------------------------------------
+
+    accel_x_mg = (int16_t)(
+        ((int32_t)accel_x * 1000) / BMI323_LSB_PER_G
+    );
+
+    accel_y_mg = (int16_t)(
+        ((int32_t)accel_y * 1000) / BMI323_LSB_PER_G
+    );
+
+    accel_z_mg = (int16_t)(
+        ((int32_t)accel_z * 1000) / BMI323_LSB_PER_G
+    );
+
+    BIKE_LOG(
+        "IMU: X=%d mg | Y=%d mg | Z=%d mg\r\n",
+        (int)accel_x_mg,
+        (int)accel_y_mg,
+        (int)accel_z_mg
+    );
+
+    // -----------------------------------------------------
+    // STEP 3: SEND BLE NOTIFICATION IMMEDIATELY
+    // -----------------------------------------------------
+
+    ble_service_send_telemetry(
+        accel_x_mg,
+        accel_y_mg,
+        accel_z_mg,
+        speed,
+        battery,
+        terrain
+    );
+
+    BIKE_LOG(
+        "BLE telemetry queued | Speed: %u.%02u km/h\r\n",
+        (unsigned int)(speed / 100),
+        (unsigned int)(speed % 100)
+    );
 }

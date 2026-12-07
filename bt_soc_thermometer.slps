@@ -8,12 +8,12 @@
     <properties key="projectCommon.overwriteCopiedSources" value="false"/>
     <properties key="projectCommon.boardIds" value="brd4002a:0.0.0.A07 brd4187c:0.0.0.A01"/>
     <properties key="projectCommon.kitId" value=""/>
-    <properties key="projectCommon.partId" value="mcu.arm.efr32.mg24.efr32mg24b220f1536im48"/>
+    <properties key="projectCommon.partId" value="efr32mg24b220f1536im48"/>
     <properties key="projectCommon.toolchainId" value="com.silabs.ss.framework.project.core.noToolChain:0.0.0"/>
     <properties key="universalConfig.projectTypeIds" value="visual-studio-code"/>
     <properties key="projectCommon.importModeId" value="COPY"/>
     <properties key="universalConfig.filteredToolchains" value="iar llvm gcc"/>
-    <properties key="universalConfig.ucProjectCacheState" value="1188440050"/>
+    <properties key="universalConfig.ucProjectCacheState" value="457411400"/>
     <properties key="universalConfig.compSelProjInstanceId" value="1794502412711"/>
   </descriptors>
 </model:MDescriptors>

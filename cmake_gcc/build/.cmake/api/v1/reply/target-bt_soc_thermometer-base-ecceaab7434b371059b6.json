@@ -51,7 +51,7 @@
 			{
 				"command" : 1,
 				"file" : 1,
-				"line" : 359,
+				"line" : 332,
 				"parent" : 4
 			},
 			{
@@ -131,14 +131,6 @@
 				{
 					"backtrace" : 2,
 					"fragment" : "--specs=nano.specs"
-				},
-				{
-					"backtrace" : 2,
-					"fragment" : "-fno-builtin-printf"
-				},
-				{
-					"backtrace" : 2,
-					"fragment" : "-fno-builtin-sprintf"
 				},
 				{
 					"backtrace" : 2,
@@ -320,10 +312,6 @@
 				},
 				{
 					"backtrace" : 2,
-					"path" : "C:/Users/blcth/SimplicityStudio/v6_workspace/bt_soc_thermometer/cmake_gcc/../simplicity_sdk_2026.6.2/platform_core/app/common/util/app_log"
-				},
-				{
-					"backtrace" : 2,
 					"path" : "C:/Users/blcth/SimplicityStudio/v6_workspace/bt_soc_thermometer/cmake_gcc/../simplicity_sdk_2026.6.2/platform_core/app/common/util/app_timer"
 				},
 				{
@@ -357,14 +345,6 @@
 				{
 					"backtrace" : 2,
 					"path" : "C:/Users/blcth/SimplicityStudio/v6_workspace/bt_soc_thermometer/cmake_gcc/../simplicity_sdk_2026.6.2/platform_core/platform/driver/button/inc"
-				},
-				{
-					"backtrace" : 2,
-					"path" : "C:/Users/blcth/SimplicityStudio/v6_workspace/bt_soc_thermometer/cmake_gcc/../simplicity_sdk_2026.6.2/platform_core/platform/service/cli/inc"
-				},
-				{
-					"backtrace" : 2,
-					"path" : "C:/Users/blcth/SimplicityStudio/v6_workspace/bt_soc_thermometer/cmake_gcc/../simplicity_sdk_2026.6.2/platform_core/platform/service/cli/src"
 				},
 				{
 					"backtrace" : 2,
@@ -476,10 +456,6 @@
 				},
 				{
 					"backtrace" : 2,
-					"path" : "C:/Users/blcth/SimplicityStudio/v6_workspace/bt_soc_thermometer/cmake_gcc/../simplicity_sdk_2026.6.2/platform_core/platform/service/iostream/inc"
-				},
-				{
-					"backtrace" : 2,
 					"path" : "C:/Users/blcth/SimplicityStudio/v6_workspace/bt_soc_thermometer/cmake_gcc/../simplicity_sdk_2026.6.2/mbedtls/include"
 				},
 				{
@@ -537,14 +513,6 @@
 				{
 					"backtrace" : 2,
 					"path" : "C:/Users/blcth/SimplicityStudio/v6_workspace/bt_soc_thermometer/cmake_gcc/../simplicity_sdk_2026.6.2/platform_core/platform/service/power_manager/src/sleep_loop"
-				},
-				{
-					"backtrace" : 2,
-					"path" : "C:/Users/blcth/SimplicityStudio/v6_workspace/bt_soc_thermometer/cmake_gcc/../simplicity_sdk_2026.6.2/printf"
-				},
-				{
-					"backtrace" : 2,
-					"path" : "C:/Users/blcth/SimplicityStudio/v6_workspace/bt_soc_thermometer/cmake_gcc/../simplicity_sdk_2026.6.2/printf/inc"
 				},
 				{
 					"backtrace" : 2,
@@ -1139,28 +1107,7 @@
 				191,
 				192,
 				193,
-				194,
-				195,
-				196,
-				197,
-				198,
-				199,
-				200,
-				201,
-				202,
-				203,
-				204,
-				205,
-				206,
-				207,
-				208,
-				209,
-				210,
-				211,
-				212,
-				213,
-				214,
-				215
+				194
 			]
 		}
 	],
@@ -1457,12 +1404,6 @@
 		{
 			"backtrace" : 2,
 			"isGenerated" : true,
-			"path" : "build/CMakeFiles/slc.dir/base/ef243ce20b5edc1474f218aee0dc2b0a/bt_soc_thermometer/simplicity_sdk_2026.6.2/platform_core/app/common/util/app_log/app_log.c.obj",
-			"sourceGroupIndex" : 1
-		},
-		{
-			"backtrace" : 2,
-			"isGenerated" : true,
 			"path" : "build/CMakeFiles/slc.dir/base/ef243ce20b5edc1474f218aee0dc2b0a/bt_soc_thermometer/simplicity_sdk_2026.6.2/platform_core/app/common/util/app_timer/bm/app_timer.c.obj",
 			"sourceGroupIndex" : 1
 		},
@@ -1488,12 +1429,6 @@
 			"backtrace" : 2,
 			"isGenerated" : true,
 			"path" : "build/CMakeFiles/slc.dir/base/ef243ce20b5edc1474f218aee0dc2b0a/bt_soc_thermometer/simplicity_sdk_2026.6.2/platform_core/platform/common/src/sl_slist.c.obj",
-			"sourceGroupIndex" : 1
-		},
-		{
-			"backtrace" : 2,
-			"isGenerated" : true,
-			"path" : "build/CMakeFiles/slc.dir/base/ef243ce20b5edc1474f218aee0dc2b0a/bt_soc_thermometer/simplicity_sdk_2026.6.2/platform_core/platform/common/src/sl_string.c.obj",
 			"sourceGroupIndex" : 1
 		},
 		{
@@ -1949,42 +1884,6 @@
 		{
 			"backtrace" : 2,
 			"isGenerated" : true,
-			"path" : "build/CMakeFiles/slc.dir/base/ef243ce20b5edc1474f218aee0dc2b0a/bt_soc_thermometer/simplicity_sdk_2026.6.2/platform_core/platform/service/cli/src/sl_cli.c.obj",
-			"sourceGroupIndex" : 1
-		},
-		{
-			"backtrace" : 2,
-			"isGenerated" : true,
-			"path" : "build/CMakeFiles/slc.dir/base/4652bee11318bf36e506a3c1d20b4722/simplicity_sdk_2026.6.2/platform_core/platform/service/cli/src/sl_cli_arguments.c.obj",
-			"sourceGroupIndex" : 1
-		},
-		{
-			"backtrace" : 2,
-			"isGenerated" : true,
-			"path" : "build/CMakeFiles/slc.dir/base/4652bee11318bf36e506a3c1d20b4722/simplicity_sdk_2026.6.2/platform_core/platform/service/cli/src/sl_cli_command.c.obj",
-			"sourceGroupIndex" : 1
-		},
-		{
-			"backtrace" : 2,
-			"isGenerated" : true,
-			"path" : "build/CMakeFiles/slc.dir/base/ef243ce20b5edc1474f218aee0dc2b0a/bt_soc_thermometer/simplicity_sdk_2026.6.2/platform_core/platform/service/cli/src/sl_cli_input.c.obj",
-			"sourceGroupIndex" : 1
-		},
-		{
-			"backtrace" : 2,
-			"isGenerated" : true,
-			"path" : "build/CMakeFiles/slc.dir/base/ef243ce20b5edc1474f218aee0dc2b0a/bt_soc_thermometer/simplicity_sdk_2026.6.2/platform_core/platform/service/cli/src/sl_cli_io.c.obj",
-			"sourceGroupIndex" : 1
-		},
-		{
-			"backtrace" : 2,
-			"isGenerated" : true,
-			"path" : "build/CMakeFiles/slc.dir/base/4652bee11318bf36e506a3c1d20b4722/simplicity_sdk_2026.6.2/platform_core/platform/service/cli/src/sl_cli_tokenize.c.obj",
-			"sourceGroupIndex" : 1
-		},
-		{
-			"backtrace" : 2,
-			"isGenerated" : true,
 			"path" : "build/CMakeFiles/slc.dir/base/4652bee11318bf36e506a3c1d20b4722/simplicity_sdk_2026.6.2/platform_core/platform/service/clock_manager/src/sl_clock_manager.c.obj",
 			"sourceGroupIndex" : 1
 		},
@@ -2082,42 +1981,6 @@
 			"backtrace" : 2,
 			"isGenerated" : true,
 			"path" : "build/CMakeFiles/slc.dir/base/638b8175e9e760a04b6b1c1aa31d7cbf/platform_core/platform/service/interrupt_manager/src/sl_interrupt_manager_cortexm.c.obj",
-			"sourceGroupIndex" : 1
-		},
-		{
-			"backtrace" : 2,
-			"isGenerated" : true,
-			"path" : "build/CMakeFiles/slc.dir/base/4652bee11318bf36e506a3c1d20b4722/simplicity_sdk_2026.6.2/platform_core/platform/service/iostream/src/sl_iostream.c.obj",
-			"sourceGroupIndex" : 1
-		},
-		{
-			"backtrace" : 2,
-			"isGenerated" : true,
-			"path" : "build/CMakeFiles/slc.dir/base/4652bee11318bf36e506a3c1d20b4722/simplicity_sdk_2026.6.2/platform_core/platform/service/iostream/src/sl_iostream_dmadrv.c.obj",
-			"sourceGroupIndex" : 1
-		},
-		{
-			"backtrace" : 2,
-			"isGenerated" : true,
-			"path" : "build/CMakeFiles/slc.dir/base/4652bee11318bf36e506a3c1d20b4722/simplicity_sdk_2026.6.2/platform_core/platform/service/iostream/src/sl_iostream_eusart.c.obj",
-			"sourceGroupIndex" : 1
-		},
-		{
-			"backtrace" : 2,
-			"isGenerated" : true,
-			"path" : "build/CMakeFiles/slc.dir/base/4652bee11318bf36e506a3c1d20b4722/simplicity_sdk_2026.6.2/platform_core/platform/service/iostream/src/sl_iostream_retarget_stdio.c.obj",
-			"sourceGroupIndex" : 1
-		},
-		{
-			"backtrace" : 2,
-			"isGenerated" : true,
-			"path" : "build/CMakeFiles/slc.dir/base/4652bee11318bf36e506a3c1d20b4722/simplicity_sdk_2026.6.2/platform_core/platform/service/iostream/src/sl_iostream_stdlib_config.c.obj",
-			"sourceGroupIndex" : 1
-		},
-		{
-			"backtrace" : 2,
-			"isGenerated" : true,
-			"path" : "build/CMakeFiles/slc.dir/base/4652bee11318bf36e506a3c1d20b4722/simplicity_sdk_2026.6.2/platform_core/platform/service/iostream/src/sl_iostream_uart.c.obj",
 			"sourceGroupIndex" : 1
 		},
 		{
@@ -2261,18 +2124,6 @@
 		{
 			"backtrace" : 2,
 			"isGenerated" : true,
-			"path" : "build/CMakeFiles/slc.dir/base/C_/Users/blcth/SimplicityStudio/v6_workspace/bt_soc_thermometer/simplicity_sdk_2026.6.2/printf/printf.c.obj",
-			"sourceGroupIndex" : 1
-		},
-		{
-			"backtrace" : 2,
-			"isGenerated" : true,
-			"path" : "build/CMakeFiles/slc.dir/base/C_/Users/blcth/SimplicityStudio/v6_workspace/bt_soc_thermometer/simplicity_sdk_2026.6.2/printf/src/iostream_printf.c.obj",
-			"sourceGroupIndex" : 1
-		},
-		{
-			"backtrace" : 2,
-			"isGenerated" : true,
 			"path" : "build/CMakeFiles/slc.dir/base/638b8175e9e760a04b6b1c1aa31d7cbf/rail_library/plugin/sl_rail_util_built_in_phys/efr32xg24/sl_rail_ble_config_38M4Hz.c.obj",
 			"sourceGroupIndex" : 1
 		},
@@ -2393,18 +2244,6 @@
 		{
 			"backtrace" : 2,
 			"isGenerated" : true,
-			"path" : "build/CMakeFiles/slc.dir/base/C_/Users/blcth/SimplicityStudio/v6_workspace/bt_soc_thermometer/autogen/sl_cli_command_table.c.obj",
-			"sourceGroupIndex" : 1
-		},
-		{
-			"backtrace" : 2,
-			"isGenerated" : true,
-			"path" : "build/CMakeFiles/slc.dir/base/C_/Users/blcth/SimplicityStudio/v6_workspace/bt_soc_thermometer/autogen/sl_cli_instances.c.obj",
-			"sourceGroupIndex" : 1
-		},
-		{
-			"backtrace" : 2,
-			"isGenerated" : true,
 			"path" : "build/CMakeFiles/slc.dir/base/C_/Users/blcth/SimplicityStudio/v6_workspace/bt_soc_thermometer/autogen/sl_dma_manager_instances.c.obj",
 			"sourceGroupIndex" : 1
 		},
@@ -2423,18 +2262,6 @@
 		{
 			"backtrace" : 2,
 			"isGenerated" : true,
-			"path" : "build/CMakeFiles/slc.dir/base/C_/Users/blcth/SimplicityStudio/v6_workspace/bt_soc_thermometer/autogen/sl_iostream_handles.c.obj",
-			"sourceGroupIndex" : 1
-		},
-		{
-			"backtrace" : 2,
-			"isGenerated" : true,
-			"path" : "build/CMakeFiles/slc.dir/base/C_/Users/blcth/SimplicityStudio/v6_workspace/bt_soc_thermometer/autogen/sl_iostream_init_eusart_instances.c.obj",
-			"sourceGroupIndex" : 1
-		},
-		{
-			"backtrace" : 2,
-			"isGenerated" : true,
 			"path" : "build/CMakeFiles/slc.dir/base/C_/Users/blcth/SimplicityStudio/v6_workspace/bt_soc_thermometer/autogen/sl_power_manager_handler.c.obj",
 			"sourceGroupIndex" : 1
 		},
@@ -2442,12 +2269,6 @@
 			"backtrace" : 2,
 			"isGenerated" : true,
 			"path" : "build/CMakeFiles/slc.dir/base/C_/Users/blcth/SimplicityStudio/v6_workspace/bt_soc_thermometer/autogen/sl_simple_button_instances.c.obj",
-			"sourceGroupIndex" : 1
-		},
-		{
-			"backtrace" : 2,
-			"isGenerated" : true,
-			"path" : "build/CMakeFiles/slc.dir/base/C_/Users/blcth/SimplicityStudio/v6_workspace/bt_soc_thermometer/autogen/sli_cli_hooks.c.obj",
 			"sourceGroupIndex" : 1
 		},
 		{

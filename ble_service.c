@@ -1,8 +1,8 @@
 #include "ble_service.h"
 #include "sl_bt_api.h"
-#include "app_log.h"
 #include <string.h>
-#include "gatt_db.h""
+#include "gatt_db.h"
+#include "bike_debug.h"
 
 static uint8_t connection_handle;
 static bool connected = false;
@@ -90,10 +90,10 @@ void ble_service_send_telemetry(
 
     if (sc != SL_STATUS_OK)
     {
-        app_log_warning("BLE notification failed: 0x%lx\r\n", sc);
+        BIKE_LOG("BLE notification failed: 0x%lx\r\n", sc);
     }
     else{
-        app_log_info(
+        BIKE_LOG(
         "Telemetry sent: X=%d, Y=%d, Z=%d, Speed=%u, Battery=%u%%, Terrain=%u\r\n",
         x, y, z, speed, battery, terrain);
     }

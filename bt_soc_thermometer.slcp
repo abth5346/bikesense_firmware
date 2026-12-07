@@ -46,9 +46,6 @@ component:
   id: app_assert
 - package: simplicity_sdk
   vendor: silabs
-  id: app_log
-- package: simplicity_sdk
-  vendor: silabs
   id: app_os_helper
 - package: simplicity_sdk
   vendor: silabs
@@ -81,11 +78,6 @@ component:
   vendor: silabs
   id: brd4187c
 - package: simplicity_sdk
-  instance:
-  - example
-  vendor: silabs
-  id: cli
-- package: simplicity_sdk
   vendor: silabs
   id: clock_manager
 - package: simplicity_sdk
@@ -108,9 +100,6 @@ component:
 - package: simplicity_sdk
   vendor: silabs
   id: mpu
-- package: simplicity_sdk
-  vendor: silabs
-  id: printf
 - package: simplicity_sdk
   vendor: silabs
   id: rail_util_pti
@@ -213,9 +202,6 @@ autoselected_components:
 - package: simplicity_sdk
   vendor: silabs
   id: button
-- package: simplicity_sdk
-  vendor: silabs
-  id: cli_core
 - package: simplicity_sdk
   vendor: silabs
   id: clock_manager_init_hal_s2
@@ -399,26 +385,6 @@ autoselected_components:
 - package: simplicity_sdk
   vendor: silabs
   id: interrupt_manager_cortexm
-- package: simplicity_sdk
-  vendor: silabs
-  id: iostream
-- package: simplicity_sdk
-  instance:
-  - vcom
-  vendor: silabs
-  id: iostream_eusart
-- package: simplicity_sdk
-  vendor: silabs
-  id: iostream_eusart_core
-- package: simplicity_sdk
-  vendor: silabs
-  id: iostream_retarget_stdio
-- package: simplicity_sdk
-  vendor: silabs
-  id: iostream_stdlib_config
-- package: simplicity_sdk
-  vendor: silabs
-  id: iostream_uart_common
 - package: simplicity_sdk
   vendor: silabs
   id: mbedtls_adjust_config
@@ -647,9 +613,6 @@ autoselected_components:
 - package: simplicity_sdk
   vendor: silabs
   id: sl_rail_util_sequencer
-- package: simplicity_sdk
-  vendor: silabs
-  id: sl_string
 - package: simplicity_sdk
   vendor: silabs
   id: sleeptimer
