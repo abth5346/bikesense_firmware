@@ -13,7 +13,7 @@
     <properties key="universalConfig.projectTypeIds" value="visual-studio-code"/>
     <properties key="projectCommon.importModeId" value="COPY"/>
     <properties key="universalConfig.filteredToolchains" value="iar llvm gcc"/>
-    <properties key="universalConfig.ucProjectCacheState" value="457411400"/>
+    <properties key="universalConfig.ucProjectCacheState" value="-32547571"/>
     <properties key="universalConfig.compSelProjInstanceId" value="1794502412711"/>
   </descriptors>
 </model:MDescriptors>

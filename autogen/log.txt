@@ -1,0 +1,29 @@
+****************************************************************************************************
+Processing step 8 of 8
+codegen: codegen: Generate "C++" source code from the compiled model
+Adding buffer: PrimaryTensorArena: size=4.2k section=.bss
+Adding buffer: PagingBuffer: size=32.0k section=.bss
+Adding "const" keyword to model data variable since it's in the .rodata data section
+Destination directory=C:/Users/blcth/SimplicityStudio/v6_workspace/bt_soc_thermometer/config/tflite/temp_95bc499510ee413b83a2d3263272083f/codegen
+Cleaning destination directory=C:/Users/blcth/SimplicityStudio/v6_workspace/bt_soc_thermometer/config/tflite/temp_95bc499510ee413b83a2d3263272083f/codegen
+Shorten paths option is enabled, but it is not supported anymore.
+efr32xg24 -> efr32xg24
+Resolved 9 components from 9 dependency seeds
+Dependencies: tensorflow_lite_micro_model, cpp_support, toolchain_gcc, emlib_common, memory_manager, tensorflow_debug_log_implementation, tensorflow_lite_micro_accelerated_kernels, clock_manager, device_efx
+Selected components: cmsis_nn, tensorflow_dependency_flatbuffers, tensorflow_dependency_gemmlowp, tensorflow_dependency_ruy, tensorflow_lite_micro, tensorflow_lite_micro_accelerated_kernels, tensorflow_lite_micro_model, tensorflow_lite_micro_optimized_kernels, tensorflow_lite_micro_reference_kernels
+Copied 468 files to C:\Users\blcth\SimplicityStudio\v6_workspace\bt_soc_thermometer\config\tflite\temp_95bc499510ee413b83a2d3263272083f\codegen
+Using the following "no-fallback" map:
+SUB - False
+MUL - True
+EXPAND_DIMS - False
+CONV_2D - True
+RESHAPE - False
+MAX_POOL_2D - True
+MEAN - False
+FULLY_CONNECTED - True
+SOFTMAX - False
+Stripped 3.5k of strings from the .tflite model
+Generated C:/Users/blcth/SimplicityStudio/v6_workspace/bt_soc_thermometer/config/tflite/temp_95bc499510ee413b83a2d3263272083f/codegen/bikesense_terrain_int8_generated.hpp
+from C:\Users\blcth\SimplicityStudio\v6_workspace\bt_soc_thermometer\config\tflite\bikesense_terrain_int8.tflite
+Generated C:/Users/blcth/SimplicityStudio/v6_workspace/bt_soc_thermometer/config/tflite/temp_95bc499510ee413b83a2d3263272083f/codegen/bikesense_terrain_int8_generated_parameters.h
+Finished processing step 8 of 8 in 1.60 seconds

@@ -38,6 +38,11 @@ sdk:
 toolchain_settings: [
   ]
 component:
+- package: aiml
+  instance:
+  - terrain
+  vendor: silabs
+  id: ml_model
 - package: simplicity_sdk
   vendor: silabs
   id: EFR32MG24B220F1536IM48
@@ -115,6 +120,39 @@ component:
   vendor: silabs
   id: sl_main
 autoselected_components:
+- package: aiml
+  vendor: silabs
+  id: ml_compiler
+- package: aiml
+  vendor: silabs
+  id: ml_upgrade_compatibility_301_to_302
+- package: aiml
+  vendor: silabs
+  id: tensorflow_debug_log_iostream
+- package: aiml
+  vendor: silabs
+  id: tensorflow_dependency_flatbuffers
+- package: aiml
+  vendor: silabs
+  id: tensorflow_dependency_gemmlowp
+- package: aiml
+  vendor: silabs
+  id: tensorflow_dependency_ruy
+- package: aiml
+  vendor: silabs
+  id: tensorflow_lite_micro
+- package: aiml
+  vendor: silabs
+  id: tensorflow_lite_micro_accelerated_kernels
+- package: aiml
+  vendor: silabs
+  id: tensorflow_lite_micro_model
+- package: aiml
+  vendor: silabs
+  id: tensorflow_lite_micro_optimized_kernels
+- package: aiml
+  vendor: silabs
+  id: tensorflow_lite_micro_reference_kernels
 - package: simplicity_sdk
   vendor: silabs
   id: agents_md
@@ -216,6 +254,9 @@ autoselected_components:
   id: cmsis_core
 - package: simplicity_sdk
   vendor: silabs
+  id: cmsis_nn
+- package: simplicity_sdk
+  vendor: silabs
   id: code_classification
 - package: simplicity_sdk
   vendor: silabs
@@ -223,6 +264,9 @@ autoselected_components:
 - package: simplicity_sdk
   vendor: silabs
   id: configuration_over_swo
+- package: simplicity_sdk
+  vendor: silabs
+  id: cpp_support
 - package: simplicity_sdk
   vendor: silabs
   id: debug_swo
@@ -387,6 +431,20 @@ autoselected_components:
   id: interrupt_manager_cortexm
 - package: simplicity_sdk
   vendor: silabs
+  id: iostream
+- package: simplicity_sdk
+  instance:
+  - vcom
+  vendor: silabs
+  id: iostream_eusart
+- package: simplicity_sdk
+  vendor: silabs
+  id: iostream_eusart_core
+- package: simplicity_sdk
+  vendor: silabs
+  id: iostream_uart_common
+- package: simplicity_sdk
+  vendor: silabs
   id: mbedtls_adjust_config
 - package: simplicity_sdk
   vendor: silabs
@@ -415,6 +473,9 @@ autoselected_components:
 - package: simplicity_sdk
   vendor: silabs
   id: memory_manager
+- package: simplicity_sdk
+  vendor: silabs
+  id: memory_manager_cpp
 - package: simplicity_sdk
   vendor: silabs
   id: memory_manager_pool
@@ -615,6 +676,9 @@ autoselected_components:
   id: sl_rail_util_sequencer
 - package: simplicity_sdk
   vendor: silabs
+  id: sl_string
+- package: simplicity_sdk
+  vendor: silabs
   id: sleeptimer
 - package: simplicity_sdk
   vendor: silabs
@@ -694,4 +758,8 @@ ui_hints:
   - path: config/btconf/gatt_configuration.btconf
   - path: readme.md
     focus: true
+sdk_extension:
+- vendor: silabs
+  id: aiml
+  version: 3.0.2
 

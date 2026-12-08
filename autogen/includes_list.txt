@@ -1,0 +1,8 @@
+C:\Users\blcth\SimplicityStudio\v6_workspace\bt_soc_thermometer\config\tflite\temp_95bc499510ee413b83a2d3263272083f\codegen\third_party\flatbuffers\include
+C:\Users\blcth\SimplicityStudio\v6_workspace\bt_soc_thermometer\config\tflite\temp_95bc499510ee413b83a2d3263272083f\codegen\third_party\cmsis_nn
+C:\Users\blcth\SimplicityStudio\v6_workspace\bt_soc_thermometer\config\tflite\temp_95bc499510ee413b83a2d3263272083f\codegen\third_party\ruy
+C:\Users\blcth\SimplicityStudio\v6_workspace\bt_soc_thermometer\config\tflite\temp_95bc499510ee413b83a2d3263272083f\codegen\third_party\gemmlowp
+C:\Users\blcth\SimplicityStudio\v6_workspace\bt_soc_thermometer\config\tflite\temp_95bc499510ee413b83a2d3263272083f\codegen
+C:\Users\blcth\SimplicityStudio\v6_workspace\bt_soc_thermometer\config\tflite\temp_95bc499510ee413b83a2d3263272083f\codegen\third_party\cmsis_nn\Include
+C:\Users\blcth\SimplicityStudio\v6_workspace\bt_soc_thermometer\config\tflite\temp_95bc499510ee413b83a2d3263272083f\codegen\third_party\tflite_micro
+C:\Users\blcth\SimplicityStudio\v6_workspace\bt_soc_thermometer\config\tflite\temp_95bc499510ee413b83a2d3263272083f\codegen\kernels\mvpv1

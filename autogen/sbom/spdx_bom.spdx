@@ -13,9 +13,10 @@ DocumentNamespace: https://silabs.com
 
 ## Creation Information
 Creator: Organization: Silicon Laboratories, Inc.
-Created: 2026-12-07T21:33:35Z
+Created: 2026-12-08T10:43:05Z
 ## Relationships
 Relationship: SPDXRef-DOCUMENT DESCRIBES SPDXRef-silabs.simplicity_sdk-2026.6.2
+Relationship: SPDXRef-DOCUMENT DESCRIBES SPDXRef-silabs.aiml-3.0.2
 
 ## Package Information
 PackageName: Simplicity SDK Suite
@@ -209,6 +210,14 @@ Relationship: SPDXRef-silabs.simplicity_sdk-2026.6.2 CONTAINS SPDXRef-silabs.sim
 Relationship: SPDXRef-silabs.simplicity_sdk-2026.6.2 CONTAINS SPDXRef-silabs.simplicity_sdk-2026.6.2-trustzone_unaware
 Relationship: SPDXRef-silabs.simplicity_sdk-2026.6.2 CONTAINS SPDXRef-silabs.simplicity_sdk-2026.6.2-udelay
 Relationship: SPDXRef-silabs.simplicity_sdk-2026.6.2 CONTAINS SPDXRef-silabs.simplicity_sdk-2026.6.2-udelay_cortexm
+Relationship: SPDXRef-silabs.simplicity_sdk-2026.6.2 CONTAINS SPDXRef-silabs.simplicity_sdk-2026.6.2-iostream
+Relationship: SPDXRef-silabs.simplicity_sdk-2026.6.2 CONTAINS SPDXRef-silabs.simplicity_sdk-2026.6.2-iostream_uart_common
+Relationship: SPDXRef-silabs.simplicity_sdk-2026.6.2 CONTAINS SPDXRef-silabs.simplicity_sdk-2026.6.2-sl_string
+Relationship: SPDXRef-silabs.simplicity_sdk-2026.6.2 CONTAINS SPDXRef-silabs.simplicity_sdk-2026.6.2-cmsis_nn
+Relationship: SPDXRef-silabs.simplicity_sdk-2026.6.2 CONTAINS SPDXRef-silabs.simplicity_sdk-2026.6.2-memory_manager_cpp
+Relationship: SPDXRef-silabs.simplicity_sdk-2026.6.2 CONTAINS SPDXRef-silabs.simplicity_sdk-2026.6.2-cpp_support
+Relationship: SPDXRef-silabs.simplicity_sdk-2026.6.2 CONTAINS SPDXRef-silabs.simplicity_sdk-2026.6.2-iostream_eusart
+Relationship: SPDXRef-silabs.simplicity_sdk-2026.6.2 CONTAINS SPDXRef-silabs.simplicity_sdk-2026.6.2-iostream_eusart_core
 
 ## Package Information
 PackageName: EFR32MG24B220F1536IM48
@@ -2248,3 +2257,295 @@ PackageSupplier: Organization: Silicon Laboratories, Inc.
 PackageLicenseConcluded: Zlib
 ## Relationships
 Relationship: SPDXRef-silabs.simplicity_sdk-2026.6.2-udelay_cortexm CONTAINED_BY SPDXRef-silabs.simplicity_sdk-2026.6.2
+
+## Package Information
+PackageName: IO Stream
+SPDXID: SPDXRef-silabs.simplicity_sdk-2026.6.2-iostream
+PackageVersion: 2026.6.2
+PrimaryPackagePurpose: LIBRARY
+PackageDownloadLocation: NOASSERTION
+PackageSupplier: Organization: Silicon Laboratories, Inc.
+PackageLicenseConcluded: Zlib
+## Relationships
+Relationship: SPDXRef-silabs.simplicity_sdk-2026.6.2-iostream CONTAINED_BY SPDXRef-silabs.simplicity_sdk-2026.6.2
+
+## Package Information
+PackageName: IO Stream: Common code for UART-type streams
+SPDXID: SPDXRef-silabs.simplicity_sdk-2026.6.2-iostream_uart_common
+PackageVersion: 2026.6.2
+PrimaryPackagePurpose: LIBRARY
+PackageDownloadLocation: NOASSERTION
+PackageSupplier: Organization: Silicon Laboratories, Inc.
+PackageLicenseConcluded: Zlib
+## Relationships
+Relationship: SPDXRef-silabs.simplicity_sdk-2026.6.2-iostream_uart_common CONTAINED_BY SPDXRef-silabs.simplicity_sdk-2026.6.2
+
+## Package Information
+PackageName: String Functions
+SPDXID: SPDXRef-silabs.simplicity_sdk-2026.6.2-sl_string
+PackageVersion: 2026.6.2
+PrimaryPackagePurpose: LIBRARY
+PackageDownloadLocation: NOASSERTION
+PackageSupplier: Organization: Silicon Laboratories, Inc.
+PackageLicenseConcluded: Zlib
+## Relationships
+Relationship: SPDXRef-silabs.simplicity_sdk-2026.6.2-sl_string CONTAINED_BY SPDXRef-silabs.simplicity_sdk-2026.6.2
+
+## Package Information
+PackageName: CMSIS-NN
+SPDXID: SPDXRef-silabs.simplicity_sdk-2026.6.2-cmsis_nn
+PackageVersion: 2026.6.2
+PrimaryPackagePurpose: LIBRARY
+PackageDownloadLocation: NOASSERTION
+PackageSupplier: Organization: Silicon Laboratories, Inc.
+PackageLicenseConcluded: Apache-2.0
+## Relationships
+Relationship: SPDXRef-silabs.simplicity_sdk-2026.6.2-cmsis_nn CONTAINED_BY SPDXRef-silabs.simplicity_sdk-2026.6.2
+Relationship: SPDXRef-silabs.simplicity_sdk-2026.6.2-cmsis_nn ANCESTOR_OF SPDXRef-cmsis_nn-22080c68d040c98139e6cb1549473e3149735f4d
+
+## Package Information
+PackageName: CMSIS-NN
+SPDXID: SPDXRef-cmsis_nn-22080c68d040c98139e6cb1549473e3149735f4d
+PackageVersion: 22080c68d040c98139e6cb1549473e3149735f4d
+PrimaryPackagePurpose: LIBRARY
+PackageDownloadLocation: NOASSERTION
+PackageSupplier: Organization: ARM-software
+PackageOriginator: Organization: NOASSERTION
+PackageHomePage: https://github.com/ARM-software/CMSIS-NN
+ExternalRef: PACKAGE-MANAGER purl pkg:github/ARM-software/CMSIS-NN@22080c68d040c98139e6cb1549473e3149735f4d
+PackageComment: <text>CMSIS NN Library as packaged and released by ARM-software, version 7.0.0, commit hash 22080c68d040c98139e6cb1549473e3149735f4d</text>
+## Relationships
+Relationship: SPDXRef-cmsis_nn-22080c68d040c98139e6cb1549473e3149735f4d DESCENDANT_OF SPDXRef-silabs.simplicity_sdk-2026.6.2-cmsis_nn
+
+## Package Information
+PackageName: Memory Manager C++ Support
+SPDXID: SPDXRef-silabs.simplicity_sdk-2026.6.2-memory_manager_cpp
+PackageVersion: 2026.6.2
+PrimaryPackagePurpose: LIBRARY
+PackageDownloadLocation: NOASSERTION
+PackageSupplier: Organization: Silicon Laboratories, Inc.
+PackageLicenseConcluded: Zlib
+## Relationships
+Relationship: SPDXRef-silabs.simplicity_sdk-2026.6.2-memory_manager_cpp CONTAINED_BY SPDXRef-silabs.simplicity_sdk-2026.6.2
+
+## Package Information
+PackageName: Toolchain: C++ Support
+SPDXID: SPDXRef-silabs.simplicity_sdk-2026.6.2-cpp_support
+PackageVersion: 2026.6.2
+PrimaryPackagePurpose: LIBRARY
+PackageDownloadLocation: NOASSERTION
+PackageSupplier: Organization: Silicon Laboratories, Inc.
+PackageLicenseConcluded: Zlib
+## Relationships
+Relationship: SPDXRef-silabs.simplicity_sdk-2026.6.2-cpp_support CONTAINED_BY SPDXRef-silabs.simplicity_sdk-2026.6.2
+
+## Package Information
+PackageName: IO Stream: EUSART
+SPDXID: SPDXRef-silabs.simplicity_sdk-2026.6.2-iostream_eusart
+PackageVersion: 2026.6.2
+PrimaryPackagePurpose: LIBRARY
+PackageDownloadLocation: NOASSERTION
+PackageSupplier: Organization: Silicon Laboratories, Inc.
+PackageLicenseConcluded: Zlib
+## Relationships
+Relationship: SPDXRef-silabs.simplicity_sdk-2026.6.2-iostream_eusart CONTAINED_BY SPDXRef-silabs.simplicity_sdk-2026.6.2
+
+## Package Information
+PackageName: IO Stream: EUSART Core
+SPDXID: SPDXRef-silabs.simplicity_sdk-2026.6.2-iostream_eusart_core
+PackageVersion: 2026.6.2
+PrimaryPackagePurpose: LIBRARY
+PackageDownloadLocation: NOASSERTION
+PackageSupplier: Organization: Silicon Laboratories, Inc.
+PackageLicenseConcluded: Zlib
+## Relationships
+Relationship: SPDXRef-silabs.simplicity_sdk-2026.6.2-iostream_eusart_core CONTAINED_BY SPDXRef-silabs.simplicity_sdk-2026.6.2
+
+## Package Information
+PackageName: Silicon Labs AI/ML
+SPDXID: SPDXRef-silabs.aiml-3.0.2
+PackageVersion: 3.0.2
+PrimaryPackagePurpose: LIBRARY
+PackageDownloadLocation: NOASSERTION
+PackageSupplier: Organization: Silicon Laboratories Inc.
+## Relationships
+Relationship: SPDXRef-silabs.aiml-3.0.2 CONTAINS SPDXRef-silabs.aiml-3.0.2-ml_model
+Relationship: SPDXRef-silabs.aiml-3.0.2 CONTAINS SPDXRef-silabs.aiml-3.0.2-tensorflow_dependency_flatbuffers
+Relationship: SPDXRef-silabs.aiml-3.0.2 CONTAINS SPDXRef-silabs.aiml-3.0.2-tensorflow_dependency_ruy
+Relationship: SPDXRef-silabs.aiml-3.0.2 CONTAINS SPDXRef-silabs.aiml-3.0.2-tensorflow_lite_micro_accelerated_kernels
+Relationship: SPDXRef-silabs.aiml-3.0.2 CONTAINS SPDXRef-silabs.aiml-3.0.2-tensorflow_lite_micro_model
+Relationship: SPDXRef-silabs.aiml-3.0.2 CONTAINS SPDXRef-silabs.aiml-3.0.2-tensorflow_debug_log_iostream
+Relationship: SPDXRef-silabs.aiml-3.0.2 CONTAINS SPDXRef-silabs.aiml-3.0.2-ml_upgrade_compatibility_301_to_302
+Relationship: SPDXRef-silabs.aiml-3.0.2 CONTAINS SPDXRef-silabs.aiml-3.0.2-ml_compiler
+Relationship: SPDXRef-silabs.aiml-3.0.2 CONTAINS SPDXRef-silabs.aiml-3.0.2-tensorflow_dependency_gemmlowp
+Relationship: SPDXRef-silabs.aiml-3.0.2 CONTAINS SPDXRef-silabs.aiml-3.0.2-tflite-micro
+
+## Package Information
+PackageName: ML Model
+SPDXID: SPDXRef-silabs.aiml-3.0.2-ml_model
+PackageVersion: 3.0.2
+PrimaryPackagePurpose: LIBRARY
+PackageDownloadLocation: NOASSERTION
+PackageSupplier: Organization: Silicon Laboratories Inc.
+PackageLicenseConcluded: MSLA
+## Relationships
+Relationship: SPDXRef-silabs.aiml-3.0.2-ml_model CONTAINED_BY SPDXRef-silabs.aiml-3.0.2
+
+## Package Information
+PackageName: Flatbuffers
+SPDXID: SPDXRef-silabs.aiml-3.0.2-tensorflow_dependency_flatbuffers
+PackageVersion: 3.0.2
+PrimaryPackagePurpose: LIBRARY
+PackageDownloadLocation: NOASSERTION
+PackageSupplier: Organization: Silicon Laboratories Inc.
+PackageLicenseConcluded: Apache-2.0
+## Relationships
+Relationship: SPDXRef-silabs.aiml-3.0.2-tensorflow_dependency_flatbuffers CONTAINED_BY SPDXRef-silabs.aiml-3.0.2
+Relationship: SPDXRef-silabs.aiml-3.0.2-tensorflow_dependency_flatbuffers ANCESTOR_OF SPDXRef-tensorflow_dependency_flatbuffers-v23.5.26
+
+## Package Information
+PackageName: Flatbuffers
+SPDXID: SPDXRef-tensorflow_dependency_flatbuffers-v23.5.26
+PackageVersion: v23.5.26
+PrimaryPackagePurpose: LIBRARY
+PackageDownloadLocation: NOASSERTION
+PackageSupplier: Organization: Google Inc.
+PackageOriginator: Organization: NOASSERTION
+PackageHomePage: https://github.com/google/flatbuffers/tree/v23.5.26
+ExternalRef: PACKAGE-MANAGER purl pkg:github/google/flatbuffers@0100f6a5779831fa7a651e4b67ef389a8752bd9b
+PackageComment: <text>Only "include/" folder copied from Flatbuffers GitHub repo</text>
+## Relationships
+Relationship: SPDXRef-tensorflow_dependency_flatbuffers-v23.5.26 DESCENDANT_OF SPDXRef-silabs.aiml-3.0.2-tensorflow_dependency_flatbuffers
+
+## Package Information
+PackageName: Ruy Matrix Multiplication
+SPDXID: SPDXRef-silabs.aiml-3.0.2-tensorflow_dependency_ruy
+PackageVersion: 3.0.2
+PrimaryPackagePurpose: LIBRARY
+PackageDownloadLocation: NOASSERTION
+PackageSupplier: Organization: Silicon Laboratories Inc.
+PackageLicenseConcluded: Apache-2.0
+## Relationships
+Relationship: SPDXRef-silabs.aiml-3.0.2-tensorflow_dependency_ruy CONTAINED_BY SPDXRef-silabs.aiml-3.0.2
+Relationship: SPDXRef-silabs.aiml-3.0.2-tensorflow_dependency_ruy ANCESTOR_OF SPDXRef-tensorflow_dependency_ruy-5bb02fbf90824
+
+## Package Information
+PackageName: Ruy
+SPDXID: SPDXRef-tensorflow_dependency_ruy-5bb02fbf90824
+PackageVersion: 5bb02fbf90824
+PrimaryPackagePurpose: LIBRARY
+PackageDownloadLocation: NOASSERTION
+PackageSupplier: Organization: Google LLC
+PackageOriginator: Organization: NOASSERTION
+PackageHomePage: https://github.com/google/ruy
+ExternalRef: PACKAGE-MANAGER purl pkg:github/google/ruy@5bb02fbf90824
+PackageComment: <text>Only profiler instrumentation header copied from GitHub repo, commit hash 5bb02fbf90824</text>
+## Relationships
+Relationship: SPDXRef-tensorflow_dependency_ruy-5bb02fbf90824 DESCENDANT_OF SPDXRef-silabs.aiml-3.0.2-tensorflow_dependency_ruy
+
+## Package Information
+PackageName: MVPv1 Accelerated Kernels
+SPDXID: SPDXRef-silabs.aiml-3.0.2-tensorflow_lite_micro_accelerated_kernels
+PackageVersion: 3.0.2
+PrimaryPackagePurpose: LIBRARY
+PackageDownloadLocation: NOASSERTION
+PackageSupplier: Organization: Silicon Laboratories Inc.
+PackageLicenseConcluded: MSLA
+## Relationships
+Relationship: SPDXRef-silabs.aiml-3.0.2-tensorflow_lite_micro_accelerated_kernels CONTAINED_BY SPDXRef-silabs.aiml-3.0.2
+
+## Package Information
+PackageName: TensorFlow Lite Micro
+SPDXID: SPDXRef-silabs.aiml-3.0.2-tensorflow_lite_micro_model
+PackageVersion: 3.0.2
+PrimaryPackagePurpose: LIBRARY
+PackageDownloadLocation: NOASSERTION
+PackageSupplier: Organization: Silicon Laboratories Inc.
+PackageLicenseConcluded: MSLA
+## Relationships
+Relationship: SPDXRef-silabs.aiml-3.0.2-tensorflow_lite_micro_model CONTAINED_BY SPDXRef-silabs.aiml-3.0.2
+
+## Package Information
+PackageName: Debug Logging using IO Stream
+SPDXID: SPDXRef-silabs.aiml-3.0.2-tensorflow_debug_log_iostream
+PackageVersion: 3.0.2
+PrimaryPackagePurpose: LIBRARY
+PackageDownloadLocation: NOASSERTION
+PackageSupplier: Organization: Silicon Laboratories Inc.
+PackageLicenseConcluded: Zlib
+## Relationships
+Relationship: SPDXRef-silabs.aiml-3.0.2-tensorflow_debug_log_iostream CONTAINED_BY SPDXRef-silabs.aiml-3.0.2
+
+## Package Information
+PackageName: ML Upgrade Compatibility 3.0.1 to 3.0.2
+SPDXID: SPDXRef-silabs.aiml-3.0.2-ml_upgrade_compatibility_301_to_302
+PackageVersion: 3.0.2
+PrimaryPackagePurpose: LIBRARY
+PackageDownloadLocation: NOASSERTION
+PackageSupplier: Organization: Silicon Laboratories Inc.
+PackageLicenseConcluded: MSLA
+## Relationships
+Relationship: SPDXRef-silabs.aiml-3.0.2-ml_upgrade_compatibility_301_to_302 CONTAINED_BY SPDXRef-silabs.aiml-3.0.2
+
+## Package Information
+PackageName: ML Model Compiler
+SPDXID: SPDXRef-silabs.aiml-3.0.2-ml_compiler
+PackageVersion: 3.0.2
+PrimaryPackagePurpose: LIBRARY
+PackageDownloadLocation: NOASSERTION
+PackageSupplier: Organization: Silicon Laboratories Inc.
+PackageLicenseConcluded: MSLA
+## Relationships
+Relationship: SPDXRef-silabs.aiml-3.0.2-ml_compiler CONTAINED_BY SPDXRef-silabs.aiml-3.0.2
+
+## Package Information
+PackageName: Low Precision General Matrix Multiplication (GEMMLOWP)
+SPDXID: SPDXRef-silabs.aiml-3.0.2-tensorflow_dependency_gemmlowp
+PackageVersion: 3.0.2
+PrimaryPackagePurpose: LIBRARY
+PackageDownloadLocation: NOASSERTION
+PackageSupplier: Organization: Silicon Laboratories Inc.
+PackageLicenseConcluded: Apache-2.0
+## Relationships
+Relationship: SPDXRef-silabs.aiml-3.0.2-tensorflow_dependency_gemmlowp CONTAINED_BY SPDXRef-silabs.aiml-3.0.2
+Relationship: SPDXRef-silabs.aiml-3.0.2-tensorflow_dependency_gemmlowp ANCESTOR_OF SPDXRef-tensorflow_dependency_gemmlowp-719139ce755a0
+
+## Package Information
+PackageName: Gemmlowp
+SPDXID: SPDXRef-tensorflow_dependency_gemmlowp-719139ce755a0
+PackageVersion: 719139ce755a0
+PrimaryPackagePurpose: LIBRARY
+PackageDownloadLocation: NOASSERTION
+PackageSupplier: Organization: The Gemmlowp Authors
+PackageOriginator: Organization: NOASSERTION
+PackageHomePage: https://github.com/google/gemmlowp
+ExternalRef: PACKAGE-MANAGER purl pkg:github/google/gemmlowp@719139ce755a0
+PackageComment: <text>Few header files copied from "fixedpoint" and "internal" folders from Gemmlowp GitHub repo, commit hash 719139ce755a0</text>
+## Relationships
+Relationship: SPDXRef-tensorflow_dependency_gemmlowp-719139ce755a0 DESCENDANT_OF SPDXRef-silabs.aiml-3.0.2-tensorflow_dependency_gemmlowp
+
+## Package Information
+PackageName: TensorFlow Lite Micro
+SPDXID: SPDXRef-silabs.aiml-3.0.2-tflite-micro
+PackageVersion: 3.0.2
+PrimaryPackagePurpose: LIBRARY
+PackageDownloadLocation: NOASSERTION
+PackageSupplier: Organization: Silicon Laboratories Inc.
+PackageLicenseConcluded: Apache-2.0 AND MSLA
+## Relationships
+Relationship: SPDXRef-silabs.aiml-3.0.2-tflite-micro CONTAINED_BY SPDXRef-silabs.aiml-3.0.2
+Relationship: SPDXRef-silabs.aiml-3.0.2-tflite-micro ANCESTOR_OF SPDXRef-tflite-micro-f5c36ef2efa9886d58b91106e28ab268cc725398
+
+## Package Information
+PackageName: Tensorflow Lite for Microcontrollers
+SPDXID: SPDXRef-tflite-micro-f5c36ef2efa9886d58b91106e28ab268cc725398
+PackageVersion: f5c36ef2efa9886d58b91106e28ab268cc725398
+PrimaryPackagePurpose: LIBRARY
+PackageDownloadLocation: NOASSERTION
+PackageSupplier: Organization: The Tensorflow Authors
+PackageOriginator: Organization: NOASSERTION
+PackageHomePage: https://github.com/tensorflow/tflite-micro
+ExternalRef: PACKAGE-MANAGER purl pkg:github/tensorflow/tflite-micro@f5c36ef2efa9886d58b91106e28ab268cc725398
+PackageComment: <text>Tensorflow Lite for Microcontrollers library as it was on GitHub, at commit hash f5c36ef2efa9886d58b91106e28ab268cc725398. Changes in provided GIT .patch file.</text>
+## Relationships
+Relationship: SPDXRef-tflite-micro-f5c36ef2efa9886d58b91106e28ab268cc725398 DESCENDANT_OF SPDXRef-silabs.aiml-3.0.2-tflite-micro

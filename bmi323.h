@@ -4,6 +4,8 @@
 #include <stdint.h>
 #include <stdbool.h>
 
+#define BMI323_BATCH_SAMPLES 25U
+
 #define BMI323_REG_CHIP_ID    0x00
 #define BMI323_REG_ACC_X      0x03
 #define BMI323_REG_ACC_Y      0x04
@@ -25,5 +27,10 @@ bool bmi323_accel_init(void);
 bool bmi323_read_accel(int16_t *x,
                      int16_t *y,
                      int16_t *z);
+
+bool bmi323_read_accel_batch(
+    int16_t samples[BMI323_BATCH_SAMPLES][3],
+    uint8_t *sample_count
+);
 
 #endif

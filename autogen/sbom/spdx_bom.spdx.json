@@ -5,11 +5,11 @@
   "name" : "Silicon-Laboratories",
   "documentNamespace" : "https://silabs.com",
   "creationInfo" : {
-    "created" : "2026-12-07T21:33:35Z",
+    "created" : "2026-12-08T10:43:05Z",
     "creators" : [ "Tool: Silicon Labs Configuration Tooling" ]
   },
   "comment" : "TERMS OF USE - SILICON LABORATORIES INC.\n(With respect to Silicon Labs software components, this Software Bill of Materials (SBOM) is based upon Silicon Labs'\nreview and analysis of the code version when released.  It is provided \"AS IS\" and does not modify, change or alter\nthe terms or conditions of your use of Silicon Labs' software and/or SDKs based upon license terms and/or agreements\nassociated with this software or SDKs when distributed to you, received by you, or installed by you.  Further, no\nwarranties or obligations are created by this SBOM.  It is your obligation to comply with the terms of licenses\nreferenced in this SBOM.)",
-  "documentDescribes" : [ "SPDXRef-silabs.simplicity_sdk-2026.6.2" ],
+  "documentDescribes" : [ "SPDXRef-silabs.simplicity_sdk-2026.6.2", "SPDXRef-silabs.aiml-3.0.2" ],
   "packages" : [ {
     "SPDXID" : "SPDXRef-silabs.simplicity_sdk-2026.6.2",
     "name" : "Simplicity SDK Suite",
@@ -1504,10 +1504,240 @@
     "downloadLocation" : "NOASSERTION",
     "supplier" : "Organization: Silicon Laboratories, Inc.",
     "licenseConcluded" : "Zlib"
+  }, {
+    "SPDXID" : "SPDXRef-silabs.simplicity_sdk-2026.6.2-iostream",
+    "name" : "IO Stream",
+    "versionInfo" : "2026.6.2",
+    "primaryPackagePurpose" : "LIBRARY",
+    "downloadLocation" : "NOASSERTION",
+    "supplier" : "Organization: Silicon Laboratories, Inc.",
+    "licenseConcluded" : "Zlib"
+  }, {
+    "SPDXID" : "SPDXRef-silabs.simplicity_sdk-2026.6.2-iostream_uart_common",
+    "name" : "IO Stream: Common code for UART-type streams",
+    "versionInfo" : "2026.6.2",
+    "primaryPackagePurpose" : "LIBRARY",
+    "downloadLocation" : "NOASSERTION",
+    "supplier" : "Organization: Silicon Laboratories, Inc.",
+    "licenseConcluded" : "Zlib"
+  }, {
+    "SPDXID" : "SPDXRef-silabs.simplicity_sdk-2026.6.2-sl_string",
+    "name" : "String Functions",
+    "versionInfo" : "2026.6.2",
+    "primaryPackagePurpose" : "LIBRARY",
+    "downloadLocation" : "NOASSERTION",
+    "supplier" : "Organization: Silicon Laboratories, Inc.",
+    "licenseConcluded" : "Zlib"
+  }, {
+    "SPDXID" : "SPDXRef-silabs.simplicity_sdk-2026.6.2-cmsis_nn",
+    "name" : "CMSIS-NN",
+    "versionInfo" : "2026.6.2",
+    "primaryPackagePurpose" : "LIBRARY",
+    "downloadLocation" : "NOASSERTION",
+    "supplier" : "Organization: Silicon Laboratories, Inc.",
+    "licenseConcluded" : "Apache-2.0"
+  }, {
+    "SPDXID" : "SPDXRef-cmsis_nn-22080c68d040c98139e6cb1549473e3149735f4d",
+    "name" : "CMSIS-NN",
+    "versionInfo" : "22080c68d040c98139e6cb1549473e3149735f4d",
+    "primaryPackagePurpose" : "LIBRARY",
+    "downloadLocation" : "NOASSERTION",
+    "supplier" : "Organization: ARM-software",
+    "originator" : "Organization: NOASSERTION",
+    "homepage" : "https://github.com/ARM-software/CMSIS-NN",
+    "externalRefs" : [ {
+      "referenceCategory" : "PACKAGE-MANAGER",
+      "referenceLocator" : "pkg:github/ARM-software/CMSIS-NN@22080c68d040c98139e6cb1549473e3149735f4d",
+      "referenceType" : "purl"
+    } ],
+    "comment" : "CMSIS NN Library as packaged and released by ARM-software, version 7.0.0, commit hash 22080c68d040c98139e6cb1549473e3149735f4d"
+  }, {
+    "SPDXID" : "SPDXRef-silabs.simplicity_sdk-2026.6.2-memory_manager_cpp",
+    "name" : "Memory Manager C++ Support",
+    "versionInfo" : "2026.6.2",
+    "primaryPackagePurpose" : "LIBRARY",
+    "downloadLocation" : "NOASSERTION",
+    "supplier" : "Organization: Silicon Laboratories, Inc.",
+    "licenseConcluded" : "Zlib"
+  }, {
+    "SPDXID" : "SPDXRef-silabs.simplicity_sdk-2026.6.2-cpp_support",
+    "name" : "Toolchain: C++ Support",
+    "versionInfo" : "2026.6.2",
+    "primaryPackagePurpose" : "LIBRARY",
+    "downloadLocation" : "NOASSERTION",
+    "supplier" : "Organization: Silicon Laboratories, Inc.",
+    "licenseConcluded" : "Zlib"
+  }, {
+    "SPDXID" : "SPDXRef-silabs.simplicity_sdk-2026.6.2-iostream_eusart",
+    "name" : "IO Stream: EUSART",
+    "versionInfo" : "2026.6.2",
+    "primaryPackagePurpose" : "LIBRARY",
+    "downloadLocation" : "NOASSERTION",
+    "supplier" : "Organization: Silicon Laboratories, Inc.",
+    "licenseConcluded" : "Zlib"
+  }, {
+    "SPDXID" : "SPDXRef-silabs.simplicity_sdk-2026.6.2-iostream_eusart_core",
+    "name" : "IO Stream: EUSART Core",
+    "versionInfo" : "2026.6.2",
+    "primaryPackagePurpose" : "LIBRARY",
+    "downloadLocation" : "NOASSERTION",
+    "supplier" : "Organization: Silicon Laboratories, Inc.",
+    "licenseConcluded" : "Zlib"
+  }, {
+    "SPDXID" : "SPDXRef-silabs.aiml-3.0.2",
+    "name" : "Silicon Labs AI/ML",
+    "versionInfo" : "3.0.2",
+    "primaryPackagePurpose" : "LIBRARY",
+    "downloadLocation" : "NOASSERTION",
+    "supplier" : "Organization: Silicon Laboratories Inc."
+  }, {
+    "SPDXID" : "SPDXRef-silabs.aiml-3.0.2-ml_model",
+    "name" : "ML Model",
+    "versionInfo" : "3.0.2",
+    "primaryPackagePurpose" : "LIBRARY",
+    "downloadLocation" : "NOASSERTION",
+    "supplier" : "Organization: Silicon Laboratories Inc.",
+    "licenseConcluded" : "MSLA"
+  }, {
+    "SPDXID" : "SPDXRef-silabs.aiml-3.0.2-tensorflow_dependency_flatbuffers",
+    "name" : "Flatbuffers",
+    "versionInfo" : "3.0.2",
+    "primaryPackagePurpose" : "LIBRARY",
+    "downloadLocation" : "NOASSERTION",
+    "supplier" : "Organization: Silicon Laboratories Inc.",
+    "licenseConcluded" : "Apache-2.0"
+  }, {
+    "SPDXID" : "SPDXRef-tensorflow_dependency_flatbuffers-v23.5.26",
+    "name" : "Flatbuffers",
+    "versionInfo" : "v23.5.26",
+    "primaryPackagePurpose" : "LIBRARY",
+    "downloadLocation" : "NOASSERTION",
+    "supplier" : "Organization: Google Inc.",
+    "originator" : "Organization: NOASSERTION",
+    "homepage" : "https://github.com/google/flatbuffers/tree/v23.5.26",
+    "externalRefs" : [ {
+      "referenceCategory" : "PACKAGE-MANAGER",
+      "referenceLocator" : "pkg:github/google/flatbuffers@0100f6a5779831fa7a651e4b67ef389a8752bd9b",
+      "referenceType" : "purl"
+    } ],
+    "comment" : "Only \"include/\" folder copied from Flatbuffers GitHub repo"
+  }, {
+    "SPDXID" : "SPDXRef-silabs.aiml-3.0.2-tensorflow_dependency_ruy",
+    "name" : "Ruy Matrix Multiplication",
+    "versionInfo" : "3.0.2",
+    "primaryPackagePurpose" : "LIBRARY",
+    "downloadLocation" : "NOASSERTION",
+    "supplier" : "Organization: Silicon Laboratories Inc.",
+    "licenseConcluded" : "Apache-2.0"
+  }, {
+    "SPDXID" : "SPDXRef-tensorflow_dependency_ruy-5bb02fbf90824",
+    "name" : "Ruy",
+    "versionInfo" : "5bb02fbf90824",
+    "primaryPackagePurpose" : "LIBRARY",
+    "downloadLocation" : "NOASSERTION",
+    "supplier" : "Organization: Google LLC",
+    "originator" : "Organization: NOASSERTION",
+    "homepage" : "https://github.com/google/ruy",
+    "externalRefs" : [ {
+      "referenceCategory" : "PACKAGE-MANAGER",
+      "referenceLocator" : "pkg:github/google/ruy@5bb02fbf90824",
+      "referenceType" : "purl"
+    } ],
+    "comment" : "Only profiler instrumentation header copied from GitHub repo, commit hash 5bb02fbf90824"
+  }, {
+    "SPDXID" : "SPDXRef-silabs.aiml-3.0.2-tensorflow_lite_micro_accelerated_kernels",
+    "name" : "MVPv1 Accelerated Kernels",
+    "versionInfo" : "3.0.2",
+    "primaryPackagePurpose" : "LIBRARY",
+    "downloadLocation" : "NOASSERTION",
+    "supplier" : "Organization: Silicon Laboratories Inc.",
+    "licenseConcluded" : "MSLA"
+  }, {
+    "SPDXID" : "SPDXRef-silabs.aiml-3.0.2-tensorflow_lite_micro_model",
+    "name" : "TensorFlow Lite Micro",
+    "versionInfo" : "3.0.2",
+    "primaryPackagePurpose" : "LIBRARY",
+    "downloadLocation" : "NOASSERTION",
+    "supplier" : "Organization: Silicon Laboratories Inc.",
+    "licenseConcluded" : "MSLA"
+  }, {
+    "SPDXID" : "SPDXRef-silabs.aiml-3.0.2-tensorflow_debug_log_iostream",
+    "name" : "Debug Logging using IO Stream",
+    "versionInfo" : "3.0.2",
+    "primaryPackagePurpose" : "LIBRARY",
+    "downloadLocation" : "NOASSERTION",
+    "supplier" : "Organization: Silicon Laboratories Inc.",
+    "licenseConcluded" : "Zlib"
+  }, {
+    "SPDXID" : "SPDXRef-silabs.aiml-3.0.2-ml_upgrade_compatibility_301_to_302",
+    "name" : "ML Upgrade Compatibility 3.0.1 to 3.0.2",
+    "versionInfo" : "3.0.2",
+    "primaryPackagePurpose" : "LIBRARY",
+    "downloadLocation" : "NOASSERTION",
+    "supplier" : "Organization: Silicon Laboratories Inc.",
+    "licenseConcluded" : "MSLA"
+  }, {
+    "SPDXID" : "SPDXRef-silabs.aiml-3.0.2-ml_compiler",
+    "name" : "ML Model Compiler",
+    "versionInfo" : "3.0.2",
+    "primaryPackagePurpose" : "LIBRARY",
+    "downloadLocation" : "NOASSERTION",
+    "supplier" : "Organization: Silicon Laboratories Inc.",
+    "licenseConcluded" : "MSLA"
+  }, {
+    "SPDXID" : "SPDXRef-silabs.aiml-3.0.2-tensorflow_dependency_gemmlowp",
+    "name" : "Low Precision General Matrix Multiplication (GEMMLOWP)",
+    "versionInfo" : "3.0.2",
+    "primaryPackagePurpose" : "LIBRARY",
+    "downloadLocation" : "NOASSERTION",
+    "supplier" : "Organization: Silicon Laboratories Inc.",
+    "licenseConcluded" : "Apache-2.0"
+  }, {
+    "SPDXID" : "SPDXRef-tensorflow_dependency_gemmlowp-719139ce755a0",
+    "name" : "Gemmlowp",
+    "versionInfo" : "719139ce755a0",
+    "primaryPackagePurpose" : "LIBRARY",
+    "downloadLocation" : "NOASSERTION",
+    "supplier" : "Organization: The Gemmlowp Authors",
+    "originator" : "Organization: NOASSERTION",
+    "homepage" : "https://github.com/google/gemmlowp",
+    "externalRefs" : [ {
+      "referenceCategory" : "PACKAGE-MANAGER",
+      "referenceLocator" : "pkg:github/google/gemmlowp@719139ce755a0",
+      "referenceType" : "purl"
+    } ],
+    "comment" : "Few header files copied from \"fixedpoint\" and \"internal\" folders from Gemmlowp GitHub repo, commit hash 719139ce755a0"
+  }, {
+    "SPDXID" : "SPDXRef-silabs.aiml-3.0.2-tflite-micro",
+    "name" : "TensorFlow Lite Micro",
+    "versionInfo" : "3.0.2",
+    "primaryPackagePurpose" : "LIBRARY",
+    "downloadLocation" : "NOASSERTION",
+    "supplier" : "Organization: Silicon Laboratories Inc.",
+    "licenseConcluded" : "Apache-2.0 AND MSLA"
+  }, {
+    "SPDXID" : "SPDXRef-tflite-micro-f5c36ef2efa9886d58b91106e28ab268cc725398",
+    "name" : "Tensorflow Lite for Microcontrollers",
+    "versionInfo" : "f5c36ef2efa9886d58b91106e28ab268cc725398",
+    "primaryPackagePurpose" : "LIBRARY",
+    "downloadLocation" : "NOASSERTION",
+    "supplier" : "Organization: The Tensorflow Authors",
+    "originator" : "Organization: NOASSERTION",
+    "homepage" : "https://github.com/tensorflow/tflite-micro",
+    "externalRefs" : [ {
+      "referenceCategory" : "PACKAGE-MANAGER",
+      "referenceLocator" : "pkg:github/tensorflow/tflite-micro@f5c36ef2efa9886d58b91106e28ab268cc725398",
+      "referenceType" : "purl"
+    } ],
+    "comment" : "Tensorflow Lite for Microcontrollers library as it was on GitHub, at commit hash f5c36ef2efa9886d58b91106e28ab268cc725398. Changes in provided GIT .patch file."
   } ],
   "relationships" : [ {
     "spdxElementId" : "SPDXRef-DOCUMENT",
     "relatedSpdxElement" : "SPDXRef-silabs.simplicity_sdk-2026.6.2",
+    "relationshipType" : "DESCRIBES"
+  }, {
+    "spdxElementId" : "SPDXRef-DOCUMENT",
+    "relatedSpdxElement" : "SPDXRef-silabs.aiml-3.0.2",
     "relationshipType" : "DESCRIBES"
   }, {
     "spdxElementId" : "SPDXRef-silabs.simplicity_sdk-2026.6.2",
@@ -2249,5 +2479,97 @@
     "spdxElementId" : "SPDXRef-silabs.simplicity_sdk-2026.6.2",
     "relatedSpdxElement" : "SPDXRef-silabs.simplicity_sdk-2026.6.2-udelay_cortexm",
     "relationshipType" : "CONTAINS"
+  }, {
+    "spdxElementId" : "SPDXRef-silabs.simplicity_sdk-2026.6.2",
+    "relatedSpdxElement" : "SPDXRef-silabs.simplicity_sdk-2026.6.2-iostream",
+    "relationshipType" : "CONTAINS"
+  }, {
+    "spdxElementId" : "SPDXRef-silabs.simplicity_sdk-2026.6.2",
+    "relatedSpdxElement" : "SPDXRef-silabs.simplicity_sdk-2026.6.2-iostream_uart_common",
+    "relationshipType" : "CONTAINS"
+  }, {
+    "spdxElementId" : "SPDXRef-silabs.simplicity_sdk-2026.6.2",
+    "relatedSpdxElement" : "SPDXRef-silabs.simplicity_sdk-2026.6.2-sl_string",
+    "relationshipType" : "CONTAINS"
+  }, {
+    "spdxElementId" : "SPDXRef-silabs.simplicity_sdk-2026.6.2",
+    "relatedSpdxElement" : "SPDXRef-silabs.simplicity_sdk-2026.6.2-cmsis_nn",
+    "relationshipType" : "CONTAINS"
+  }, {
+    "spdxElementId" : "SPDXRef-silabs.simplicity_sdk-2026.6.2-cmsis_nn",
+    "relatedSpdxElement" : "SPDXRef-cmsis_nn-22080c68d040c98139e6cb1549473e3149735f4d",
+    "relationshipType" : "ANCESTOR_OF"
+  }, {
+    "spdxElementId" : "SPDXRef-silabs.simplicity_sdk-2026.6.2",
+    "relatedSpdxElement" : "SPDXRef-silabs.simplicity_sdk-2026.6.2-memory_manager_cpp",
+    "relationshipType" : "CONTAINS"
+  }, {
+    "spdxElementId" : "SPDXRef-silabs.simplicity_sdk-2026.6.2",
+    "relatedSpdxElement" : "SPDXRef-silabs.simplicity_sdk-2026.6.2-cpp_support",
+    "relationshipType" : "CONTAINS"
+  }, {
+    "spdxElementId" : "SPDXRef-silabs.simplicity_sdk-2026.6.2",
+    "relatedSpdxElement" : "SPDXRef-silabs.simplicity_sdk-2026.6.2-iostream_eusart",
+    "relationshipType" : "CONTAINS"
+  }, {
+    "spdxElementId" : "SPDXRef-silabs.simplicity_sdk-2026.6.2",
+    "relatedSpdxElement" : "SPDXRef-silabs.simplicity_sdk-2026.6.2-iostream_eusart_core",
+    "relationshipType" : "CONTAINS"
+  }, {
+    "spdxElementId" : "SPDXRef-silabs.aiml-3.0.2",
+    "relatedSpdxElement" : "SPDXRef-silabs.aiml-3.0.2-ml_model",
+    "relationshipType" : "CONTAINS"
+  }, {
+    "spdxElementId" : "SPDXRef-silabs.aiml-3.0.2",
+    "relatedSpdxElement" : "SPDXRef-silabs.aiml-3.0.2-tensorflow_dependency_flatbuffers",
+    "relationshipType" : "CONTAINS"
+  }, {
+    "spdxElementId" : "SPDXRef-silabs.aiml-3.0.2-tensorflow_dependency_flatbuffers",
+    "relatedSpdxElement" : "SPDXRef-tensorflow_dependency_flatbuffers-v23.5.26",
+    "relationshipType" : "ANCESTOR_OF"
+  }, {
+    "spdxElementId" : "SPDXRef-silabs.aiml-3.0.2",
+    "relatedSpdxElement" : "SPDXRef-silabs.aiml-3.0.2-tensorflow_dependency_ruy",
+    "relationshipType" : "CONTAINS"
+  }, {
+    "spdxElementId" : "SPDXRef-silabs.aiml-3.0.2-tensorflow_dependency_ruy",
+    "relatedSpdxElement" : "SPDXRef-tensorflow_dependency_ruy-5bb02fbf90824",
+    "relationshipType" : "ANCESTOR_OF"
+  }, {
+    "spdxElementId" : "SPDXRef-silabs.aiml-3.0.2",
+    "relatedSpdxElement" : "SPDXRef-silabs.aiml-3.0.2-tensorflow_lite_micro_accelerated_kernels",
+    "relationshipType" : "CONTAINS"
+  }, {
+    "spdxElementId" : "SPDXRef-silabs.aiml-3.0.2",
+    "relatedSpdxElement" : "SPDXRef-silabs.aiml-3.0.2-tensorflow_lite_micro_model",
+    "relationshipType" : "CONTAINS"
+  }, {
+    "spdxElementId" : "SPDXRef-silabs.aiml-3.0.2",
+    "relatedSpdxElement" : "SPDXRef-silabs.aiml-3.0.2-tensorflow_debug_log_iostream",
+    "relationshipType" : "CONTAINS"
+  }, {
+    "spdxElementId" : "SPDXRef-silabs.aiml-3.0.2",
+    "relatedSpdxElement" : "SPDXRef-silabs.aiml-3.0.2-ml_upgrade_compatibility_301_to_302",
+    "relationshipType" : "CONTAINS"
+  }, {
+    "spdxElementId" : "SPDXRef-silabs.aiml-3.0.2",
+    "relatedSpdxElement" : "SPDXRef-silabs.aiml-3.0.2-ml_compiler",
+    "relationshipType" : "CONTAINS"
+  }, {
+    "spdxElementId" : "SPDXRef-silabs.aiml-3.0.2",
+    "relatedSpdxElement" : "SPDXRef-silabs.aiml-3.0.2-tensorflow_dependency_gemmlowp",
+    "relationshipType" : "CONTAINS"
+  }, {
+    "spdxElementId" : "SPDXRef-silabs.aiml-3.0.2-tensorflow_dependency_gemmlowp",
+    "relatedSpdxElement" : "SPDXRef-tensorflow_dependency_gemmlowp-719139ce755a0",
+    "relationshipType" : "ANCESTOR_OF"
+  }, {
+    "spdxElementId" : "SPDXRef-silabs.aiml-3.0.2",
+    "relatedSpdxElement" : "SPDXRef-silabs.aiml-3.0.2-tflite-micro",
+    "relationshipType" : "CONTAINS"
+  }, {
+    "spdxElementId" : "SPDXRef-silabs.aiml-3.0.2-tflite-micro",
+    "relatedSpdxElement" : "SPDXRef-tflite-micro-f5c36ef2efa9886d58b91106e28ab268cc725398",
+    "relationshipType" : "ANCESTOR_OF"
   } ]
 }

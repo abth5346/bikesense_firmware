@@ -14,14 +14,17 @@
 #include "sl_debug_swo.h"
 #include "sl_gpio.h"
 #include "sl_i2cspm_instances.h"
+#include "sl_iostream_init_eusart_instances.h"
 #include "sl_mbedtls.h"
 #include "sl_simple_button_instances.h"
 #include "psa/crypto.h"
 #include "sl_se_manager.h"
 #include "sli_protocol_crypto.h"
 #include "sli_crypto.h"
+#include "sl_iostream_init_instances.h"
 #include "nvm3_default.h"
 #include "sl_cos.h"
+#include "sl_iostream_handles.h"
 
 void sli_driver_permanent_allocation(void)
 {
@@ -73,6 +76,8 @@ void sl_service_init(void)
   sli_protocol_crypto_init();
   sli_crypto_init();
   sli_aes_seed_mask();
+  sl_iostream_init_instances_stage_1();
+  sl_iostream_init_instances_stage_2();
 }
 
 void sl_stack_init(void)
@@ -103,5 +108,15 @@ void sli_stack_process_action(void)
 
 void sli_internal_app_process_action(void)
 {
+}
+
+void sl_iostream_init_instances_stage_1(void)
+{
+  sl_iostream_eusart_init_instances();
+}
+
+void sl_iostream_init_instances_stage_2(void)
+{
+  sl_iostream_set_console_instance();
 }
 

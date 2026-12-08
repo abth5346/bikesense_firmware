@@ -8,6 +8,7 @@
 #include "ble_service.h"
 #include "bike_debug.h"
 #include "sl_sleeptimer.h"
+#include "app_ml.h"
 
 // =========================================================
 // BMI323 status
@@ -15,25 +16,27 @@
 
 static bool accel_ok = false;
 
-// Raw acceleration: newest FIFO sample
 static int16_t accel_x = 0;
 static int16_t accel_y = 0;
 static int16_t accel_z = 0;
 
-// Acceleration in milli-g
 static int16_t accel_x_mg = 0;
 static int16_t accel_y_mg = 0;
 static int16_t accel_z_mg = 0;
 
 // =========================================================
+// ML status
+// =========================================================
+
+static bool ml_ok = false;
+
+// =========================================================
 // Telemetry values
 // =========================================================
 
-// Speed represented in hundredths of km/h.
 static uint16_t speed = 0;
-
 static uint8_t battery = 85;
-static uint8_t terrain = 2;
+static uint8_t terrain = APP_ML_TERRAIN_GRASS;
 
 // =========================================================
 // Simulated DRV5012 wheel pulse configuration
@@ -84,10 +87,22 @@ bool bike_app_init(void)
     BIKE_LOG("BMI323 initialized successfully\r\n");
     BIKE_LOG("Accelerometer: 200 Hz\r\n");
     BIKE_LOG("FIFO: Accelerometer only\r\n");
-    BIKE_LOG("FIFO burst target: 100 samples\r\n");
+    BIKE_LOG("FIFO burst target: 25 samples\r\n");
+
+    // Initialize terrain classifier once.
+    // Continue operating if ML initialization fails.
+    ml_ok = app_ml_init();
+
+    if (ml_ok) {
+        BIKE_LOG("Terrain ML model initialized\r\n");
+    } else {
+        BIKE_LOG("WARNING: Terrain ML initialization failed\r\n");
+        BIKE_LOG("Terrain classification disabled\r\n");
+    }
 
     // Reset telemetry
     speed = 0;
+    terrain = APP_ML_TERRAIN_GRASS;
 
     // Reset wheel tracking
     previous_pulse_valid = false;
@@ -110,48 +125,34 @@ bool bike_app_init(void)
 
 // =========================================================
 // Simulated DRV5012 wheel pulse
-//
-// Called from app_process_action(), not directly from
-// the button callback.
-//
-// One button press = one wheel revolution.
 // =========================================================
 
 void bike_app_register_wheel_pulse(uint32_t timestamp_ticks)
 {
     uint32_t delta_ticks;
     uint32_t delta_ms;
-
     uint64_t calculated_speed;
 
-    // First pulse establishes starting timestamp.
     if (!previous_pulse_valid) {
-
         previous_pulse_ticks = timestamp_ticks;
         previous_pulse_valid = true;
 
         BIKE_LOG("First wheel pulse recorded\r\n");
-
         return;
     }
 
-    // Calculate elapsed time between wheel pulses.
     delta_ticks = timestamp_ticks - previous_pulse_ticks;
-
     previous_pulse_ticks = timestamp_ticks;
 
-    // Convert ticks to milliseconds.
     delta_ms = sl_sleeptimer_tick_to_ms(delta_ticks);
 
     if (delta_ms == 0U) {
         return;
     }
 
-    // Speed in hundredths of km/h.
     calculated_speed =
         ((uint64_t)WHEEL_CIRCUMFERENCE_MM * 360U) / delta_ms;
 
-    // Protect uint16_t from overflow.
     if (calculated_speed > UINT16_MAX) {
         calculated_speed = UINT16_MAX;
     }
@@ -182,65 +183,40 @@ static void bike_app_check_wheel_timeout(void)
     }
 
     current_ticks = sl_sleeptimer_get_tick_count();
-
     elapsed_ticks = current_ticks - previous_pulse_ticks;
-
     elapsed_ms = sl_sleeptimer_tick_to_ms(elapsed_ticks);
 
     if (elapsed_ms >= WHEEL_STOP_TIMEOUT_MS) {
-
         if (speed != 0U) {
             speed = 0;
-
-            BIKE_LOG(
-                "Wheel stopped: speed set to 0\r\n"
-            );
+            BIKE_LOG("Wheel stopped: speed set to 0\r\n");
         }
     }
 }
 
 // =========================================================
-// BikeSense application processing
-//
-// Called every 500 ms from app.c.
-//
-// Sequence:
-// 1. Read BMI323 FIFO
-// 2. Process newest XYZ sample
-// 3. Send BLE notification
-//
-// No intentional delay between these operations.
+// Single-sample processing
 // =========================================================
 
 void bike_app_process(void)
 {
-    // Check wheel movement timeout.
     bike_app_check_wheel_timeout();
 
     if (!accel_ok) {
         return;
     }
 
-    // -----------------------------------------------------
-    // STEP 1: BURST READ BMI323 FIFO
-    // -----------------------------------------------------
-
+    // Read newest accelerometer sample
     if (!bmi323_read_accel(
             &accel_x,
             &accel_y,
             &accel_z)) {
 
-        BIKE_LOG(
-            "BMI323 FIFO read failed\r\n"
-        );
-
+        BIKE_LOG("BMI323 FIFO read failed\r\n");
         return;
     }
 
-    // -----------------------------------------------------
-    // STEP 2: PROCESS NEWEST ACCELERATION SAMPLE
-    // -----------------------------------------------------
-
+    // Convert raw acceleration to milli-g
     accel_x_mg = (int16_t)(
         ((int32_t)accel_x * 1000) / BMI323_LSB_PER_G
     );
@@ -260,10 +236,7 @@ void bike_app_process(void)
         (int)accel_z_mg
     );
 
-    // -----------------------------------------------------
-    // STEP 3: SEND BLE NOTIFICATION IMMEDIATELY
-    // -----------------------------------------------------
-
+    // Send BLE notification
     ble_service_send_telemetry(
         accel_x_mg,
         accel_y_mg,
@@ -277,5 +250,104 @@ void bike_app_process(void)
         "BLE telemetry queued | Speed: %u.%02u km/h\r\n",
         (unsigned int)(speed / 100),
         (unsigned int)(speed % 100)
+    );
+}
+
+// =========================================================
+// Burst processing + terrain inference
+//
+// 1. Read BMI323 FIFO batch
+// 2. Convert samples to milli-g
+// 3. Run inference on exactly 25 samples
+// 4. Update terrain
+// 5. Send BLE burst
+// =========================================================
+
+void bike_app_process_burst(void)
+{
+    uint8_t sample_count = 0;
+
+    int16_t samples[BMI323_BATCH_SAMPLES][3];
+
+    bike_app_check_wheel_timeout();
+
+    if (!accel_ok) {
+        return;
+    }
+
+    // STEP 1: Burst-read BMI323 FIFO
+    if (!bmi323_read_accel_batch(
+            samples,
+            &sample_count)) {
+
+        BIKE_LOG("BMI323 batch read failed\r\n");
+        return;
+    }
+
+    // STEP 2: Convert raw samples to milli-g
+    for (uint8_t i = 0; i < sample_count; i++) {
+
+        samples[i][0] = (int16_t)(
+            ((int32_t)samples[i][0] * 1000) /
+            BMI323_LSB_PER_G
+        );
+
+        samples[i][1] = (int16_t)(
+            ((int32_t)samples[i][1] * 1000) /
+            BMI323_LSB_PER_G
+        );
+
+        samples[i][2] = (int16_t)(
+            ((int32_t)samples[i][2] * 1000) /
+            BMI323_LSB_PER_G
+        );
+    }
+
+    // STEP 3: Run ML inference on a complete 25-sample window
+    if (ml_ok && sample_count == APP_ML_SAMPLE_COUNT) {
+
+        app_ml_terrain_t predicted_terrain =
+            APP_ML_TERRAIN_UNKNOWN;
+
+        float confidence = 0.0f;
+
+        if (app_ml_infer(
+                &samples[0][0],
+                &predicted_terrain,
+                &confidence)) {
+
+            terrain = (uint8_t)predicted_terrain;
+
+            BIKE_LOG(
+                "Terrain prediction: %u | Confidence: %d%%\r\n",
+                (unsigned int)terrain,
+                (int)(confidence * 100.0f)
+            );
+
+        } else {
+            BIKE_LOG("Terrain inference failed\r\n");
+        }
+
+    } else if (sample_count != APP_ML_SAMPLE_COUNT) {
+
+        BIKE_LOG(
+            "Skipping inference: expected %u samples, received %u\r\n",
+            (unsigned int)APP_ML_SAMPLE_COUNT,
+            (unsigned int)sample_count
+        );
+    }
+
+    // STEP 4: Send BLE burst with latest terrain prediction
+    ble_service_send_accel_burst(
+        samples,
+        sample_count,
+        speed,
+        battery,
+        terrain
+    );
+
+    BIKE_LOG(
+        "Burst processing complete: %u samples\r\n",
+        sample_count
     );
 }

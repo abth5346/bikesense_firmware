@@ -288,6 +288,20 @@ void sl_bt_on_event(sl_bt_msg_t *evt)
 
             ble_stack_ready = true;
 
+            uint16_t max_mtu = 0;
+
+            sc = sl_bt_gatt_server_set_max_mtu(
+                247,
+                &max_mtu
+            );
+
+            app_assert_status(sc);
+
+            BIKE_LOG(
+                "Maximum BLE MTU: %u\r\n",
+                max_mtu
+            );
+
             // Set BLE transmit power to 0 dBm.
             {
                 int16_t set_min;
@@ -539,7 +553,8 @@ void sl_bt_on_event(sl_bt_msg_t *evt)
             ) {
 
                 // BMI323 SPI read -> process -> BLE notification.
-                bike_app_process();
+                //bike_app_process();
+                bike_app_process_burst();
             }
 
             break;

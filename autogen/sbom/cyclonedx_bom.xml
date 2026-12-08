@@ -10,7 +10,7 @@ referenced in this SBOM.)
 -->
 <bom xmlns="http://cyclonedx.org/schema/bom/1.6" version="1">
   <metadata>
-    <timestamp>2026-12-07T21:33:35Z</timestamp>
+    <timestamp>2026-12-08T10:43:05Z</timestamp>
     <authors>
       <author>
         <name>Silicon Laboratories, Inc.</name>
@@ -1884,6 +1884,295 @@ referenced in this SBOM.)
           <licenses>
             <expression>Zlib</expression>
           </licenses>
+        </component>
+        <component bom-ref="silabs.simplicity_sdk:2026.6.2:iostream" type="library">
+          <name>IO Stream</name>
+          <version>2026.6.2</version>
+	      <supplier>
+	        <name>Silicon Laboratories, Inc.</name>
+	      </supplier>
+          <licenses>
+            <expression>Zlib</expression>
+          </licenses>
+        </component>
+        <component bom-ref="silabs.simplicity_sdk:2026.6.2:iostream_uart_common" type="library">
+          <name>IO Stream: Common code for UART-type streams</name>
+          <version>2026.6.2</version>
+	      <supplier>
+	        <name>Silicon Laboratories, Inc.</name>
+	      </supplier>
+          <licenses>
+            <expression>Zlib</expression>
+          </licenses>
+        </component>
+        <component bom-ref="silabs.simplicity_sdk:2026.6.2:sl_string" type="library">
+          <name>String Functions</name>
+          <version>2026.6.2</version>
+	      <supplier>
+	        <name>Silicon Laboratories, Inc.</name>
+	      </supplier>
+          <licenses>
+            <expression>Zlib</expression>
+          </licenses>
+        </component>
+        <component bom-ref="silabs.simplicity_sdk:2026.6.2:cmsis_nn" type="library">
+          <name>CMSIS-NN</name>
+          <version>2026.6.2</version>
+	      <supplier>
+	        <name>Silicon Laboratories, Inc.</name>
+	      </supplier>
+          <licenses>
+            <expression>Apache-2.0</expression>
+          </licenses>
+          <pedigree>
+            <ancestors>
+              <component bom-ref="cmsis_nn:22080c68d040c98139e6cb1549473e3149735f4d" type="library">
+                <supplier>
+                  <name>ARM-software</name>
+                </supplier>
+                <name>CMSIS-NN</name>
+                <version>22080c68d040c98139e6cb1549473e3149735f4d</version>
+                <purl>pkg:github/ARM-software/CMSIS-NN@22080c68d040c98139e6cb1549473e3149735f4d</purl>
+                <pedigree>
+                  <notes>CMSIS NN Library as packaged and released by ARM-software, version 7.0.0, commit hash 22080c68d040c98139e6cb1549473e3149735f4d</notes>
+                </pedigree>
+                <externalReferences>
+                  <reference type="website">
+                    <url>https://github.com/ARM-software/CMSIS-NN</url>
+                  </reference>
+                </externalReferences>
+              </component>
+            </ancestors>
+          </pedigree>
+        </component>
+        <component bom-ref="silabs.simplicity_sdk:2026.6.2:memory_manager_cpp" type="library">
+          <name>Memory Manager C++ Support</name>
+          <version>2026.6.2</version>
+	      <supplier>
+	        <name>Silicon Laboratories, Inc.</name>
+	      </supplier>
+          <licenses>
+            <expression>Zlib</expression>
+          </licenses>
+        </component>
+        <component bom-ref="silabs.simplicity_sdk:2026.6.2:cpp_support" type="library">
+          <name>Toolchain: C++ Support</name>
+          <version>2026.6.2</version>
+	      <supplier>
+	        <name>Silicon Laboratories, Inc.</name>
+	      </supplier>
+          <licenses>
+            <expression>Zlib</expression>
+          </licenses>
+        </component>
+        <component bom-ref="silabs.simplicity_sdk:2026.6.2:iostream_eusart" type="library">
+          <name>IO Stream: EUSART</name>
+          <version>2026.6.2</version>
+	      <supplier>
+	        <name>Silicon Laboratories, Inc.</name>
+	      </supplier>
+          <licenses>
+            <expression>Zlib</expression>
+          </licenses>
+        </component>
+        <component bom-ref="silabs.simplicity_sdk:2026.6.2:iostream_eusart_core" type="library">
+          <name>IO Stream: EUSART Core</name>
+          <version>2026.6.2</version>
+	      <supplier>
+	        <name>Silicon Laboratories, Inc.</name>
+	      </supplier>
+          <licenses>
+            <expression>Zlib</expression>
+          </licenses>
+        </component>
+      </components>
+    </component>
+    <component bom-ref="silabs.aiml:3.0.2" type="library">
+      <supplier>
+        <name>Silicon Laboratories Inc.</name>
+      </supplier>
+      <name>Silicon Labs AI/ML</name>
+      <version>3.0.2</version>
+      <components>
+        <component bom-ref="silabs.aiml:3.0.2:ml_model" type="library">
+          <name>ML Model</name>
+          <version>3.0.2</version>
+	      <supplier>
+	        <name>Silicon Laboratories Inc.</name>
+	      </supplier>
+          <licenses>
+            <expression>MSLA</expression>
+          </licenses>
+        </component>
+        <component bom-ref="silabs.aiml:3.0.2:tensorflow_dependency_flatbuffers" type="library">
+          <name>Flatbuffers</name>
+          <version>3.0.2</version>
+	      <supplier>
+	        <name>Silicon Laboratories Inc.</name>
+	      </supplier>
+          <licenses>
+            <expression>Apache-2.0</expression>
+          </licenses>
+          <pedigree>
+            <ancestors>
+              <component bom-ref="tensorflow_dependency_flatbuffers:v23.5.26" type="library">
+                <supplier>
+                  <name>Google Inc.</name>
+                </supplier>
+                <name>Flatbuffers</name>
+                <version>v23.5.26</version>
+                <purl>pkg:github/google/flatbuffers@0100f6a5779831fa7a651e4b67ef389a8752bd9b</purl>
+                <pedigree>
+                  <notes>Only "include/" folder copied from Flatbuffers GitHub repo</notes>
+                </pedigree>
+                <externalReferences>
+                  <reference type="website">
+                    <url>https://github.com/google/flatbuffers/tree/v23.5.26</url>
+                  </reference>
+                </externalReferences>
+              </component>
+            </ancestors>
+          </pedigree>
+        </component>
+        <component bom-ref="silabs.aiml:3.0.2:tensorflow_dependency_ruy" type="library">
+          <name>Ruy Matrix Multiplication</name>
+          <version>3.0.2</version>
+	      <supplier>
+	        <name>Silicon Laboratories Inc.</name>
+	      </supplier>
+          <licenses>
+            <expression>Apache-2.0</expression>
+          </licenses>
+          <pedigree>
+            <ancestors>
+              <component bom-ref="tensorflow_dependency_ruy:5bb02fbf90824" type="library">
+                <supplier>
+                  <name>Google LLC</name>
+                </supplier>
+                <name>Ruy</name>
+                <version>5bb02fbf90824</version>
+                <purl>pkg:github/google/ruy@5bb02fbf90824</purl>
+                <pedigree>
+                  <notes>Only profiler instrumentation header copied from GitHub repo, commit hash 5bb02fbf90824</notes>
+                </pedigree>
+                <externalReferences>
+                  <reference type="website">
+                    <url>https://github.com/google/ruy</url>
+                  </reference>
+                </externalReferences>
+              </component>
+            </ancestors>
+          </pedigree>
+        </component>
+        <component bom-ref="silabs.aiml:3.0.2:tensorflow_lite_micro_accelerated_kernels" type="library">
+          <name>MVPv1 Accelerated Kernels</name>
+          <version>3.0.2</version>
+	      <supplier>
+	        <name>Silicon Laboratories Inc.</name>
+	      </supplier>
+          <licenses>
+            <expression>MSLA</expression>
+          </licenses>
+        </component>
+        <component bom-ref="silabs.aiml:3.0.2:tensorflow_lite_micro_model" type="library">
+          <name>TensorFlow Lite Micro</name>
+          <version>3.0.2</version>
+	      <supplier>
+	        <name>Silicon Laboratories Inc.</name>
+	      </supplier>
+          <licenses>
+            <expression>MSLA</expression>
+          </licenses>
+        </component>
+        <component bom-ref="silabs.aiml:3.0.2:tensorflow_debug_log_iostream" type="library">
+          <name>Debug Logging using IO Stream</name>
+          <version>3.0.2</version>
+	      <supplier>
+	        <name>Silicon Laboratories Inc.</name>
+	      </supplier>
+          <licenses>
+            <expression>Zlib</expression>
+          </licenses>
+        </component>
+        <component bom-ref="silabs.aiml:3.0.2:ml_upgrade_compatibility_301_to_302" type="library">
+          <name>ML Upgrade Compatibility 3.0.1 to 3.0.2</name>
+          <version>3.0.2</version>
+	      <supplier>
+	        <name>Silicon Laboratories Inc.</name>
+	      </supplier>
+          <licenses>
+            <expression>MSLA</expression>
+          </licenses>
+        </component>
+        <component bom-ref="silabs.aiml:3.0.2:ml_compiler" type="library">
+          <name>ML Model Compiler</name>
+          <version>3.0.2</version>
+	      <supplier>
+	        <name>Silicon Laboratories Inc.</name>
+	      </supplier>
+          <licenses>
+            <expression>MSLA</expression>
+          </licenses>
+        </component>
+        <component bom-ref="silabs.aiml:3.0.2:tensorflow_dependency_gemmlowp" type="library">
+          <name>Low Precision General Matrix Multiplication (GEMMLOWP)</name>
+          <version>3.0.2</version>
+	      <supplier>
+	        <name>Silicon Laboratories Inc.</name>
+	      </supplier>
+          <licenses>
+            <expression>Apache-2.0</expression>
+          </licenses>
+          <pedigree>
+            <ancestors>
+              <component bom-ref="tensorflow_dependency_gemmlowp:719139ce755a0" type="library">
+                <supplier>
+                  <name>The Gemmlowp Authors</name>
+                </supplier>
+                <name>Gemmlowp</name>
+                <version>719139ce755a0</version>
+                <purl>pkg:github/google/gemmlowp@719139ce755a0</purl>
+                <pedigree>
+                  <notes>Few header files copied from "fixedpoint" and "internal" folders from Gemmlowp GitHub repo, commit hash 719139ce755a0</notes>
+                </pedigree>
+                <externalReferences>
+                  <reference type="website">
+                    <url>https://github.com/google/gemmlowp</url>
+                  </reference>
+                </externalReferences>
+              </component>
+            </ancestors>
+          </pedigree>
+        </component>
+        <component bom-ref="silabs.aiml:3.0.2:tflite-micro" type="library">
+          <name>TensorFlow Lite Micro</name>
+          <version>3.0.2</version>
+	      <supplier>
+	        <name>Silicon Laboratories Inc.</name>
+	      </supplier>
+          <licenses>
+            <expression>Apache-2.0 AND MSLA</expression>
+          </licenses>
+          <pedigree>
+            <ancestors>
+              <component bom-ref="tflite-micro:f5c36ef2efa9886d58b91106e28ab268cc725398" type="library">
+                <supplier>
+                  <name>The Tensorflow Authors</name>
+                </supplier>
+                <name>Tensorflow Lite for Microcontrollers</name>
+                <version>f5c36ef2efa9886d58b91106e28ab268cc725398</version>
+                <purl>pkg:github/tensorflow/tflite-micro@f5c36ef2efa9886d58b91106e28ab268cc725398</purl>
+                <pedigree>
+                  <notes>Tensorflow Lite for Microcontrollers library as it was on GitHub, at commit hash f5c36ef2efa9886d58b91106e28ab268cc725398. Changes in provided GIT .patch file.</notes>
+                </pedigree>
+                <externalReferences>
+                  <reference type="website">
+                    <url>https://github.com/tensorflow/tflite-micro</url>
+                  </reference>
+                </externalReferences>
+              </component>
+            </ancestors>
+          </pedigree>
         </component>
       </components>
     </component>

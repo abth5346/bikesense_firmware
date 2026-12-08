@@ -41,7 +41,7 @@ extern const sli_bt_gattdb_t gattdb;
 #define gattdb_firmware_revision_string_len   8
 #define gattdb_system_id_len                  8
 #define gattdb_bike_service_len               16
-#define gattdb_bike_telemetry_len             12
+#define gattdb_bike_telemetry_len             157
 #define gattdb_health_thermometer_len         2
 #define gattdb_temperature_measurement_len    17
 #define gattdb_temperature_type_len           1

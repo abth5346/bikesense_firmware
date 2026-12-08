@@ -80,7 +80,7 @@
 
     <!--BikeTelemetry-->
     <characteristic const="false" id="bike_telemetry" name="BikeTelemetry" sourceId="" uuid="0729d18b-fa96-4e02-a823-ed894186c380">
-      <value length="12" type="hex" variable_length="false">00</value>
+      <value length="157" type="hex" variable_length="false">00</value>
       <properties>
         <notify authenticated="false" bonded="false" encrypted="false"/>
       </properties>
